@@ -157,6 +157,9 @@ This is a library project, so the main package resides at the root level. This f
 
 > See [RELEASING.md](RELEASING.md) for the full release runbook (version bump, tag, push, verify).
 
+- Plain `buildflow` is the canonical gate (`--dry-run --verbose` first); never overlap two
+  full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ## CI
 
 **Forgejo-primary since 2026-10-25** (migration plan: `docs/planning/2026-10-25_17-13_forgejo-ci-migration-pareto-plan.md`). The repo is canonical on the local Forgejo (`forgejo.home.lan/lars/gogenfilter`); GitHub is an outbound push mirror (sync-on-commit, 8h interval). GitHub Actions has been billing-dead since 2026-09-08 — the GitHub workflow files are inert and get deleted in the cutover commit after the Forgejo burn-in.
