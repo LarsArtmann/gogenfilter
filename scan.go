@@ -51,7 +51,6 @@ const (
 	scanPhaseConfigure    = "configure"
 	scanPhaseCreateFilter = "create_filter"
 	scanPhaseCollect      = "collect"
-	scanPhaseWalk         = "walk"
 )
 
 // Generator exclusion pattern literals. Extracted to constants so the same
@@ -119,9 +118,9 @@ func ScanProject(fsys fs.FS, configs ...FilterConfig) (*ScanResult, error) {
 		return nil, &ScanError{Code: CodeScanConfig, Phase: scanPhaseCreateFilter, Err: err}
 	}
 
-	goFiles, err := collectGoFiles(fsys)
-	if err != nil {
-		return nil, &ScanError{Code: CodeScanWalk, Phase: scanPhaseCollect, Err: err}
+	goFiles, collectErr := collectGoFiles(fsys)
+	if collectErr != nil {
+		return nil, collectErr
 	}
 
 	byGenerator := make(map[string][]string)
@@ -167,7 +166,8 @@ func ScanProject(fsys fs.FS, configs ...FilterConfig) (*ScanResult, error) {
 
 // collectGoFiles walks the filesystem and collects all .go file paths
 // relative to the root, excluding vendor, node_modules, and hidden directories.
-func collectGoFiles(fsys fs.FS) ([]string, error) {
+// It returns the branded error directly so callers never nest two ScanErrors.
+func collectGoFiles(fsys fs.FS) ([]string, *ScanError) {
 	var goFiles []string
 
 	err := fs.WalkDir(fsys, ".", func(path string, dirEntry fs.DirEntry, err error) error {
@@ -190,7 +190,7 @@ func collectGoFiles(fsys fs.FS) ([]string, error) {
 		return nil
 	})
 	if err != nil {
-		return nil, &ScanError{Code: CodeScanWalk, Phase: scanPhaseWalk, Err: err}
+		return nil, &ScanError{Code: CodeScanWalk, Phase: scanPhaseCollect, Err: err}
 	}
 
 	return goFiles, nil

@@ -100,7 +100,7 @@ jobs:
         run: |
           ERRORS=""
           # Check that all import paths in docs and website source reference /v3
-          for file in $(grep -rl 'github.com/LarsArtmann/gogenfilter' --include='*.md' --include='*.mdx' --include='*.ts' --include='*.astro' README.md website/src/ website/src/content/); do
+          while IFS= read -r file; do
             # Skip go.mod and go.sum
             if grep -q 'github.com/LarsArtmann/gogenfilter/v3' "$file"; then
               continue
@@ -110,7 +110,7 @@ jobs:
             if [ -n "$BAD" ]; then
               ERRORS="$ERRORS\n$file:\n$BAD\n"
             fi
-          done
+          done < <(grep -rl 'github.com/LarsArtmann/gogenfilter' --include='*.md' --include='*.mdx' --include='*.ts' --include='*.astro' README.md website/src/ website/src/content/)
           if [ -n "$ERRORS" ]; then
             echo "::error::Import paths missing /v3 found:$ERRORS"
             exit 1
