@@ -102,23 +102,22 @@ func formatMarkdownTable(rows [][]string) string {
 
 	numCols := len(rows[0])
 
-	widths := make([]int, numCols) //nolint:makezero
+	widths := make([]int, numCols)
 
 	for _, row := range rows {
-		for i, cell := range row {
-			if i < numCols && len(cell) > widths[i] {
-				widths[i] = len(cell)
-			}
+		for i, cell := range row[:min(len(row), numCols)] {
+			widths[i] = max(widths[i], len(cell))
 		}
 	}
 
 	var builder strings.Builder
 
 	for rowIdx, row := range rows {
+		bounded := row[:min(len(row), numCols)]
 		cells := make([]string, numCols) //nolint:makezero
-		for i := range numCols {
-			if i < len(row) {
-				cells[i] = padRight(row[i], widths[i])
+		for i := range cells {
+			if i < len(bounded) {
+				cells[i] = padRight(bounded[i], widths[i])
 			} else {
 				cells[i] = strings.Repeat(" ", widths[i])
 			}
@@ -150,45 +149,31 @@ func markdownRow(cells []string) string {
 	return "| " + strings.Join(escaped, " | ") + " |\n"
 }
 
-// replaceSection replaces content between marker comments in a file.
-// startMarker and endMarker are the exact strings to search for.
-// If markers don't exist, returns the original content unchanged.
-// Adds a newline after the start marker and before the replacement.
+// replaceSection replaces content between marker comments in a file, adding a
+// newline after the start marker and before the replacement so a block marker
+// keeps its own lines.
 func replaceSection(content, startMarker, endMarker, replacement string) string {
-	startIdx := strings.Index(content, startMarker)
-	if startIdx == -1 {
-		return content
-	}
-
-	endIdx := strings.Index(content, endMarker)
-	if endIdx == -1 {
-		return content
-	}
-
-	if endIdx < startIdx {
-		return content
-	}
-
-	before := content[:startIdx+len(startMarker)]
-	after := content[endIdx:]
-
-	return before + "\n" + replacement + after
+	return replaceBetweenMarkers(content, startMarker, endMarker, "\n"+replacement)
 }
 
-// replaceSectionInline replaces content between markers without adding newlines.
-// Used for inline markers that appear mid-line (e.g., the tool count in generators.mdx).
+// replaceSectionInline replaces content between markers without adding
+// newlines. Used for inline markers that appear mid-line (e.g., the tool count
+// in generators.mdx).
 func replaceSectionInline(content, startMarker, endMarker, replacement string) string {
+	return replaceBetweenMarkers(content, startMarker, endMarker, replacement)
+}
+
+// replaceBetweenMarkers is the shared scan behind both replacement forms. It
+// returns content unchanged when either marker is missing or they appear out
+// of order.
+func replaceBetweenMarkers(content, startMarker, endMarker, replacement string) string {
 	startIdx := strings.Index(content, startMarker)
 	if startIdx == -1 {
 		return content
 	}
 
 	endIdx := strings.Index(content, endMarker)
-	if endIdx == -1 {
-		return content
-	}
-
-	if endIdx < startIdx {
+	if endIdx == -1 || endIdx < startIdx {
 		return content
 	}
 
