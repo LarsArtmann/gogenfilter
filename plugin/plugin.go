@@ -1,4 +1,4 @@
-// Package gogenfilter provides a golangci-lint v2 module plugin that detects
+// Package plugin provides a golangci-lint v2 module plugin that detects
 // auto-generated Go files using the gogenfilter library.
 //
 // The plugin reports a diagnostic for each file that gogenfilter classifies as
@@ -54,6 +54,8 @@ type Settings struct {
 
 	// ExcludePaths adds glob patterns to exclude from detection
 	// (e.g., "vendor/**", "**/testdata/**").
+	//
+	//nolint:tagliatelle // user-facing settings key; kebab-case is the golangci-lint convention (cf. exclude-dirs)
 	ExcludePaths []string `json:"exclude-paths"`
 }
 
@@ -76,7 +78,7 @@ func New(conf any) (register.LinterPlugin, error) {
 func (p *gogenfilterPlugin) BuildAnalyzers() ([]*analysis.Analyzer, error) {
 	opts, err := p.buildFilterOptions()
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("gogenfilter: build filter options: %w", err)
 	}
 
 	configs := []gogenfilter.FilterConfig{opts}
@@ -108,9 +110,9 @@ func (p *gogenfilterPlugin) buildFilterOptions() (gogenfilter.FilterConfig, erro
 		return gogenfilter.WithFilterOptions(gogenfilter.FilterAll)
 	}
 
-	opts := make([]gogenfilter.FilterOption, len(p.settings.Generators))
-	for i, gen := range p.settings.Generators {
-		opts[i] = gogenfilter.FilterOption(gen)
+	opts := make([]gogenfilter.FilterOption, 0, len(p.settings.Generators))
+	for _, gen := range p.settings.Generators {
+		opts = append(opts, gogenfilter.FilterOption(gen))
 	}
 
 	return gogenfilter.WithFilterOptions(opts...)

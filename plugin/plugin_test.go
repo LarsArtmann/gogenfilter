@@ -199,11 +199,11 @@ func TestPluginRegistration(t *testing.T) {
 		t.Fatalf("plugin factory error: %v", err)
 	}
 
-	if pluginUnderTest == nil {
+	if created == nil {
 		t.Fatal("plugin factory returned nil")
 	}
 
-	if mode := pluginUnderTest.GetLoadMode(); mode != register.LoadModeSyntax {
+	if mode := created.GetLoadMode(); mode != register.LoadModeSyntax {
 		t.Errorf("GetLoadMode() = %q, want %q", mode, register.LoadModeSyntax)
 	}
 }
