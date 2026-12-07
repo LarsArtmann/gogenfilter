@@ -295,6 +295,19 @@ linters:
         text: unused
         linters:
           - unused
+      # The golangci-lint module plugin lives in its own module and is bound by
+      # the plugin framework contract, which these library-oriented rules
+      # contradict: it must import register + go/analysis (depguard), register
+      # itself in init() (gochecknoinits), return the register interface from
+      # New (ireturn), leave x/tools struct fields unset (exhaustruct_v5), and
+      # return (nil, nil) from Analyzer.Run on success (nilnil).
+      - path: (^|/)plugin(_test)?\.go$
+        linters:
+          - depguard
+          - exhaustruct_v5
+          - gochecknoinits
+          - ireturn
+          - nilnil
     paths:
       - \.gen\.go$
       - \.pb\.go$

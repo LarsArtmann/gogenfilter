@@ -107,7 +107,12 @@ func (p *gogenfilterPlugin) GetLoadMode() string {
 
 func (p *gogenfilterPlugin) buildFilterOptions() (gogenfilter.FilterConfig, error) {
 	if len(p.settings.Generators) == 0 {
-		return gogenfilter.WithFilterOptions(gogenfilter.FilterAll)
+		cfg, err := gogenfilter.WithFilterOptions(gogenfilter.FilterAll)
+		if err != nil {
+			return nil, fmt.Errorf("gogenfilter: enable all generators: %w", err)
+		}
+
+		return cfg, nil
 	}
 
 	opts := make([]gogenfilter.FilterOption, 0, len(p.settings.Generators))
@@ -115,7 +120,12 @@ func (p *gogenfilterPlugin) buildFilterOptions() (gogenfilter.FilterConfig, erro
 		opts = append(opts, gogenfilter.FilterOption(gen))
 	}
 
-	return gogenfilter.WithFilterOptions(opts...)
+	cfg, err := gogenfilter.WithFilterOptions(opts...)
+	if err != nil {
+		return nil, fmt.Errorf("gogenfilter: enable configured generators: %w", err)
+	}
+
+	return cfg, nil
 }
 
 func (p *gogenfilterPlugin) run(pass *analysis.Pass) (any, error) {
