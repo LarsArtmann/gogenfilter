@@ -1,0 +1,187 @@
+// Output generators for gendocs: one function per generated artifact.
+package main
+
+import (
+	"encoding/json/jsontext"
+	"encoding/json/v2"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+
+	"github.com/LarsArtmann/gogenfilter/v3"
+)
+
+// generateJSON writes the generators.json file consumed by Astro.
+func generateJSON(docs []gogenfilter.DetectorDoc) error {
+	generators := make([]generatorJSON, 0, len(docs))
+
+	for _, doc := range docs {
+		meta := websiteMetadata[string(doc.Option)]
+		generators = append(generators, generatorJSON{
+			Name: string(doc.Reason),
+			File: meta.displayFile,
+			URL:  doc.URL,
+			Logo: meta.logo,
+		})
+	}
+
+	data, err := json.Marshal(generators, jsontext.WithIndentPrefix(""), jsontext.WithIndent("  "))
+	if err != nil {
+		return fmt.Errorf("marshal JSON: %w", err)
+	}
+
+	data = append(data, '\n')
+
+	return writeFile(generatorsJSONPath, data)
+}
+
+// generateReadme updates the generator and filter option tables in README.md
+// between gendocs marker comments.
+func generateReadme(docs []gogenfilter.DetectorDoc) error {
+	content, err := os.ReadFile(readmeReadmePath)
+	if err != nil {
+		return fmt.Errorf("read README.md: %w", err)
+	}
+
+	generatorsTable := generateReadmeGeneratorsTable(docs)
+	filterOptionsTable := generateReadmeFilterOptionsTable(docs)
+
+	updated := replaceSection(
+		string(content),
+		generatorsStartMarker, generatorsEndMarker,
+		generatorsTable,
+	)
+	updated = replaceSection(
+		updated,
+		filterOptsStartMarker, filterOptsEndMarker,
+		filterOptionsTable,
+	)
+
+	return writeFile(readmeReadmePath, []byte(updated))
+}
+
+// generateReadmeGeneratorsTable produces the "Supported Generators" table.
+func generateReadmeGeneratorsTable(docs []gogenfilter.DetectorDoc) string {
+	rows := make([][]string, 0, 1+len(docs))
+	rows = append(rows, []string{"Tool", headerDetection})
+
+	for _, doc := range docs {
+		name := displayName(string(doc.Reason))
+		detection := readmeDetection(doc)
+
+		if doc.URL != "" {
+			rows = append(rows, []string{"[" + name + "](" + doc.URL + ")", detection})
+		} else {
+			rows = append(rows, []string{"**" + name + "**", detection})
+		}
+	}
+
+	return formatMarkdownTable(rows)
+}
+
+// generateReadmeFilterOptionsTable produces the "Filter Options" table.
+func generateReadmeFilterOptionsTable(docs []gogenfilter.DetectorDoc) string {
+	rows := make([][]string, 0, 1+len(docs)+1)
+	rows = append(rows, []string{"Option", headerDetection})
+
+	for _, doc := range docs {
+		optionConst := optionToConstName(string(doc.Option))
+		detection := readmeDetection(doc)
+		rows = append(rows, []string{"`" + optionConst + "`", detection})
+	}
+
+	rows = append(rows, []string{"`FilterAll`", "Enables all of the above"})
+
+	return formatMarkdownTable(rows)
+}
+
+// generateGeneratorsMDX updates the detection table and tool count in generators.mdx
+// between gendocs marker comments. MDX uses {/* */} comment syntax.
+func generateGeneratorsMDX(docs []gogenfilter.DetectorDoc) error {
+	content, err := os.ReadFile(generatorsMDXPath)
+	if err != nil {
+		return fmt.Errorf("read %s: %w", generatorsMDXPath, err)
+	}
+
+	table := generateMDXTable(docs)
+	count := strconv.Itoa(len(docs))
+
+	updated := replaceSection(string(content), mdxTableStartMarker, mdxTableEndMarker, table)
+	updated = replaceSectionInline(updated, mdxCountStartMarker, mdxCountEndMarker, count)
+
+	return writeFile(generatorsMDXPath, []byte(updated))
+}
+
+// generateDetectionMDX updates the per-generator function table in detection.mdx
+// between gendocs marker comments.
+func generateDetectionMDX(docs []gogenfilter.DetectorDoc) error {
+	content, err := os.ReadFile(detectionMDXPath)
+	if err != nil {
+		return fmt.Errorf("read %s: %w", detectionMDXPath, err)
+	}
+
+	table := generatePerGeneratorTable(docs)
+	updated := replaceSection(string(content), mdxPerGenStartMarker, mdxPerGenEndMarker, table)
+
+	return writeFile(detectionMDXPath, []byte(updated))
+}
+
+// generatePerGeneratorTable produces the | Function | Checks | table for detection.mdx.
+func generatePerGeneratorTable(docs []gogenfilter.DetectorDoc) string {
+	rows := make([][]string, 0, 1+len(docs))
+	rows = append(rows, []string{"Function", "Checks"})
+
+	for _, doc := range docs {
+		funcName := "`" + doc.IsFuncName + "`"
+		checks := perGeneratorChecks(doc)
+		rows = append(rows, []string{funcName, checks})
+	}
+
+	return formatMarkdownTable(rows)
+}
+
+// generateDocGo updates the generator list in doc.go between gendocs marker comments.
+// Each line must be prefixed with "// " to remain valid Go comment syntax.
+func generateDocGo(docs []gogenfilter.DetectorDoc) error {
+	content, err := os.ReadFile(docGoPath)
+	if err != nil {
+		return fmt.Errorf("read %s: %w", docGoPath, err)
+	}
+
+	list := generateDocGoList(docs)
+	updated := replaceSection(string(content), docGoListStartMarker, docGoListEndMarker, list)
+
+	return writeFile(docGoPath, []byte(updated))
+}
+
+// generateDocGoList produces the comma-separated generator list for doc.go.
+// The generic detector is listed as "any tool using the standard 'Code generated by' comment convention".
+func generateDocGoList(docs []gogenfilter.DetectorDoc) string {
+	names := make([]string, 0, len(docs))
+
+	for _, doc := range docs {
+		if doc.Option == gogenfilter.FilterGeneric {
+			names = append(names, genericSuffix)
+		} else {
+			names = append(names, string(doc.Reason))
+		}
+	}
+
+	list := strings.Join(names, ", ")
+
+	return "// " + list + "\n"
+}
+
+// generateMDXTable produces the full detection table for generators.mdx.
+func generateMDXTable(docs []gogenfilter.DetectorDoc) string {
+	rows := make([][]string, 0, 1+len(docs))
+	rows = append(rows, []string{"Tool", "Filename Detection", "Content Detection"})
+
+	for _, doc := range docs {
+		name := "**" + displayName(string(doc.Reason)) + "**"
+		rows = append(rows, []string{name, doc.FilenameDetection, doc.ContentDetection})
+	}
+
+	return formatMarkdownTable(rows)
+}
