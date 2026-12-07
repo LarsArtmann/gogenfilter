@@ -46,32 +46,16 @@
         ];
       };
 
-      # md-go-validator's own flake still builds with go 1.26 while its
-      # go.mod requires >= 1.27, so we build it here with the go 1.27
-      # module builder against the pinned input source. Shared between the
-      # devShell and the validate-docs app — same arguments, same derivation.
+      # md-go-validator's own flake publishes a stale vendorHash, so it cannot
+      # build as-is. We build it from the pinned input source with our go 1.27
+      # module builder instead. The package definition (and its single hash)
+      # lives in nix/mdgo.nix, which website/flake.nix imports too.
       mkMdgo =
         pkgs:
-        let
-          mdgoVersion = md-go-validator.shortRev or "dev";
-        in
-        pkgs.buildGo127Module {
-          pname = "md-go-validator";
-          version = mdgoVersion;
+        import ./nix/mdgo.nix {
+          inherit pkgs lib;
           src = md-go-validator.outPath or md-go-validator;
-          vendorHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-          proxyVendor = true;
-          GOEXPERIMENT = "jsonv2";
-          doCheck = false;
-          ldflags = [
-            "-s"
-            "-w"
-            "-X main.version=${mdgoVersion}"
-          ];
-          meta = {
-            description = "Validate code blocks embedded in Markdown and MDX documentation files";
-            mainProgram = "md-go-validator";
-          };
+          version = md-go-validator.shortRev or "dev";
         };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -136,6 +120,10 @@
             };
         in
         {
+          # Exposed so the vendored-dependency hash is witnessed by tooling
+          # instead of hiding inside the devShell and the validate-docs app.
+          packages.md-go-validator = mdgo;
+
           # golines on top of go-standard's enabled programs
           # (gofumpt/goimports/nixfmt).
           treefmt = {

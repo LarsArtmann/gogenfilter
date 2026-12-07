@@ -39,9 +39,13 @@
           ...
         }:
         let
-          mdgo = inputs.md-go-validator.packages.${pkgs.stdenv.system}.default.overrideAttrs (_: {
-            vendorHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-          });
+          # Shared with the root flake so the vendored-dependency hash has a
+          # single home (../../nix/mdgo.nix relative to the repo root).
+          mdgo = import ../nix/mdgo.nix {
+            inherit pkgs;
+            src = inputs.md-go-validator.outPath or inputs.md-go-validator;
+            version = inputs.md-go-validator.shortRev or "dev";
+          };
 
           mkApp = name: runtimeInputs: text: {
             type = "app";
@@ -53,6 +57,8 @@
           };
         in
         {
+          packages.md-go-validator = mdgo;
+
           apps = {
             dev = mkApp "dev" [ pkgs.nodejs pkgs.pnpm ] "pnpm run dev";
             build = mkApp "build" [ pkgs.nodejs pkgs.pnpm ] "pnpm run build";

@@ -77,13 +77,8 @@ def check_links(root: Path) -> tuple[int, int]:
                 link = link.split('"')[0].strip()
 
                 # Skip external URLs, anchors, and empty links
-                if (
-                    not link
-                    or link.startswith("#")
-                    or link.startswith("http://")
-                    or link.startswith("https://")
-                    or link.startswith("mailto:")
-                    or link.startswith("ftp://")
+                if not link or link.startswith(
+                    ("#", "http://", "https://", "mailto:", "ftp://")
                 ):
                     continue
 
