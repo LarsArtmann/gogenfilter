@@ -1,6 +1,6 @@
 # TODO List
 
-**Updated:** 2026-10-25
+**Updated:** 2026-12-07
 **Current version:** v3.6.1
 **Strategic direction:** v4 — golangci-lint plugin (see [ROADMAP.md](ROADMAP.md))
 
@@ -94,6 +94,25 @@ step. Order matters: flip → push/verify → secrets → drill → cutover.
 - [ ] **Dependency-update strategy** — dependabot is GitHub-only and dies at cutover; decide
       Renovate self-host vs quarterly manual `buildflow update` sweep; record the decision here.
       _Priority: MEDIUM | Effort: 30 min_
+- [ ] **Confirm the release-decision defaults (D2/D3)** — confirm D2 is still the right default now
+      that `GH_RELEASE_PAT` exists (also publish a GitHub release, not just the Forgejo one;
+      `release.yml` implements it as a soft skip when the secret is absent) and confirm D3
+      (Lighthouse CI killed) still holds. Evidence gap: no decision record since 2026-10-25.
+      _Priority: LOW | Effort: 10 min | Needs: user decision | Source:
+      `docs/status/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.44; D2/D3 in
+      `.forgejo/workflows/release.yml:11` and TODO_LIST "CI / Process"_
+- [ ] **Decide the benchmark trigger policy** — decide whether `.forgejo/workflows/benchmark.yml`
+      should also run on the weekly canary schedule for drift detection, instead of only on push
+      (`**.go`, `go.mod`) + manual dispatch.
+      _Priority: LOW | Effort: 15 min | Source:
+      `docs/status/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.25; evidence:
+      `.forgejo/workflows/benchmark.yml:12`_
+- [ ] **Add a smoke workflow** — a trivial always-green job (`.forgejo/workflows/smoke.yml`) as the
+      canonical first canary for future workflow changes, so a broken runner or workflow syntax fails
+      there instead of inside a real gate.
+      _Priority: LOW | Effort: 15 min | Source:
+      `docs/status/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.30; evidence:
+      `.forgejo/workflows/` carries only benchmark/ci/probe/release/website_
 - [ ] **Optional hardening** — add `gogenfilter` to `SystemNix` `forgejo.canonicalRepos` (declarative
       push-mirror re-attachment; currently unused, S-1599 gated), attic nix-cache secrets for
       faster evals, schedule `scripts/ci-health.sh` via Gatus/cron (zombie-run watch, Forgejo

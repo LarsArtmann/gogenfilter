@@ -1,7 +1,7 @@
 # Features
 
-**Updated:** 2026-08-10
-**Version:** v3.4.0+ (unreleased: config-aware sqlc detection, header-only scanning, FileReadError)
+**Updated:** 2026-12-07 (re-verified against the current source tree; every row below still holds)
+**Version:** v3.7.0 (latest release — see `CHANGELOG.md`)
 **Source:** Code audit of all source files + website features
 
 ## Core Detection

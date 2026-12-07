@@ -155,7 +155,7 @@
 22. [agent] Schedule `scripts/ci-health.sh` (Gatus check or cron) — zombie watch (#14843).
 23. [agent] Confirm gf-logs pruning: the tee logs grow unbounded in ci-runner-cache — add a
      retention step (keep last N runs) or a periodic wipe.
-24. [agent] Add `concurrency` cancel to probe.yml (missing).
+24. ~~[agent] Add `concurrency` cancel to probe.yml (missing).~~ done at `1844689`
 25. [agent] Benchmark: decide whether the benchmark workflow should also run on the weekly
      canary schedule for drift detection.
 26. [agent] art-dupl: re-check whether v0.9.0 compiles (TODO_LIST says v0.3.0 broken; v0.6-0.9
@@ -190,7 +190,7 @@
 44. [USER/agent] Confirm D2 defaults still right now that GH_RELEASE_PAT exists.
 45. [agent] Tag a real release once green (v3.6.2?) to exercise the full pipeline honestly.
 46. [agent] Update plan doc: mark W1/W2/W3 done, W4-W13 statuses, new errata (Environment bug).
-47. [agent] Archive execution report + this report per docs-health conventions.
+47. ~~[agent] Archive execution report + this report per docs-health conventions.~~ done — archived by the 2026-12-07 docs-health cadence sweep
 48. [agent] Consider `nix run .#deploy` integration for SystemNix deploys (the runbook mentions
      it wires float-register) — owner decision.
 49. [agent] Document the runner's write-whitelist in gogenfilter AGENTS.md gotchas (partially
