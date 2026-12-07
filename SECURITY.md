@@ -13,7 +13,7 @@ version before reporting issues found in older releases.
 
 Please do **not** open public issues for security problems. Report privately instead:
 
-- **GitHub Security Advisory**: https://github.com/lars/gogenfilter/security/advisories/new
+- **GitHub Security Advisory**: https://github.com/LarsArtmann/gogenfilter/security/advisories/new
 
 ### What to include
 

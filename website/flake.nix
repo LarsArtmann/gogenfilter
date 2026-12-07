@@ -17,6 +17,10 @@
     md-go-validator = {
       url = "github:LarsArtmann/md-go-validator";
       inputs.nixpkgs.follows = "nixpkgs";
+      # Only the source is consumed (md-go-validator's own package hash is
+      # stale), so its build helpers follow this flake's instead of adding a
+      # second flake-parts pin to the lock.
+      inputs.flake-parts.follows = "flake-parts";
     };
   };
 
@@ -40,9 +44,8 @@
         }:
         let
           # Shared with the root flake so the vendored-dependency hash has a
-          # single home (../../nix/mdgo.nix relative to the repo root).
-          mdgo = import ../nix/mdgo.nix {
-            inherit pkgs;
+          # single home (../nix/mdgo.nix relative to the website directory).
+          mdgo = pkgs.callPackage ../nix/mdgo.nix {
             src = inputs.md-go-validator.outPath or inputs.md-go-validator;
             version = inputs.md-go-validator.shortRev or "dev";
           };

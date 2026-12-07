@@ -19,6 +19,10 @@
     md-go-validator = {
       url = "github:LarsArtmann/md-go-validator";
       inputs.nixpkgs.follows = "nixpkgs";
+      # Only the source is consumed (md-go-validator's own package hash is
+      # stale), so its build helpers follow this flake's instead of adding a
+      # second flake-parts pin to the lock.
+      inputs.flake-parts.follows = "flake-parts";
     };
   };
 
