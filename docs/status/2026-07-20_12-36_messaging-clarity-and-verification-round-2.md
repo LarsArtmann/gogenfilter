@@ -234,6 +234,8 @@ The syntax highlighting bug existed on the live site despite `fix-csp.mjs` being
 > Written after the session. The messaging/clarity work shipped; the open items below were checked
 > against current source.
 
+<!-- check-rows:ledger -->
+
 | Item in report                               | Resolution                                                                                                                                       |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | §D.2 Starlight `head` meta description stale | STILL OPEN — `astro.config.mjs:120` still reads "Detect and filter auto-generated Go code files..." (verified 2026-07-24). Tracked in TODO_LIST. |

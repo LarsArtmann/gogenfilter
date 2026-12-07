@@ -1,4 +1,5 @@
 // Markdown table formatting and marker-section replacement helpers for gendocs.
+
 package main
 
 import (

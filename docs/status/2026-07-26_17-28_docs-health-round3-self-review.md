@@ -89,6 +89,8 @@ Restraint = success. 13 of 14 files untouched is correct judgment, not laziness.
 
 ### 10. Quality gates (partial — see §b)
 
+<!-- check-rows:ledger -->
+
 | Check                                       | Result                         |
 | ------------------------------------------- | ------------------------------ |
 | `go vet ./...`                              | PASS                           |
@@ -179,6 +181,8 @@ The 2 HTML files (`2026-07-09_09-59_documentation-drift-elimination.html`, `2026
 ### 1. Repeated the Nix quality gate mistake — 4th session in a row
 
 **Severity: HIGH** — This is now a four-session pattern:
+
+<!-- check-rows:ledger -->
 
 | Session            | What happened                                                                                  |
 | ------------------ | ---------------------------------------------------------------------------------------------- |

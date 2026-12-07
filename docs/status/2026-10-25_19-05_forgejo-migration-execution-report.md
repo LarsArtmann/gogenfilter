@@ -7,6 +7,8 @@ post-flip work is verification, not authoring.
 
 ## Done and verified
 
+<!-- check-rows:ledger -->
+
 | Item | Status | Evidence |
 |------|--------|----------|
 | `.forgejo/workflows/probe.yml` (W1) | written; runs on push after flip | actionlint clean; dispatches egress/version probes (U1/U2) |

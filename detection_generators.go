@@ -1,5 +1,6 @@
 // Generator-specific detection functions: the exported Is*Generated checks that
 // gate on the generator's filename convention and its content marker.
+
 package gogenfilter
 
 import (

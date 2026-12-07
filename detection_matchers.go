@@ -1,5 +1,6 @@
 // Filename and content matchers backing the detectors table: suffix/prefix
 // filename predicates, content-marker constants, and the content-only checks.
+
 package gogenfilter
 
 import (

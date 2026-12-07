@@ -13,6 +13,7 @@ import (
 // ═══════════════════════════════════════════════════════════════════════
 // ERROR SYSTEM — As a user, I want clear branded errors for diagnostics.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("Error system", func() {
 	ginkgo.When("project root is not found", func() {
 		ginkgo.It("returns a ProjectRootError with branded prefix", func() {

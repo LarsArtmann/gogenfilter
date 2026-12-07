@@ -14,6 +14,7 @@ import (
 // FILESYSTEM INTEGRATION — As a user, I want to use fstest.MapFS
 // for tests without real filesystem access.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("Custom filesystem (WithFS)", func() {
 	var (
 		fsys    fs.FS
@@ -64,6 +65,7 @@ var _ = ginkgo.Describe("Custom filesystem (WithFS)", func() {
 // REAL TESTDATA — As a user, I want the filter to detect actual
 // generated files from the testdata directory.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("Integration with testdata files", func() {
 	var filter *gogenfilter.Filter
 

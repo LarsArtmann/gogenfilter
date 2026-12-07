@@ -1,4 +1,5 @@
 // Output generators for gendocs: one function per generated artifact.
+
 package main
 
 import (

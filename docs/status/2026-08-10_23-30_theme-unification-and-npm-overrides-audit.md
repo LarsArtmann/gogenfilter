@@ -13,6 +13,8 @@ Resolved both Documentation TODO items: unified the landing page theme system wi
 
 The landing page (`/`) and Starlight docs pages used **different theme mechanisms**:
 
+<!-- check-rows:ledger -->
+
 | Aspect | Landing Page (old) | Starlight Docs |
 | ------ | ------------------ | -------------- |
 | DOM attribute | `.light` CSS class on `<html>` | `data-theme` attribute on `<html>` |
@@ -51,6 +53,8 @@ Migrated the landing page to use Starlight's `data-theme` convention:
 
 Analyzed all 4 overrides in `website/package.json` against the `package-lock.json` dependency tree:
 
+<!-- check-rows:ledger -->
+
 | Override | Version | Requirers | Verdict |
 | -------- | ------- | --------- | ------- |
 | `brace-expansion` | `5.0.6` | **None** — zero references in lockfile | **Dead. Safe to remove.** |
@@ -80,6 +84,8 @@ git commit -m "chore(website): remove redundant pnpm overrides after Astro v7 bu
 ```
 
 ## c. Files Changed
+
+<!-- check-rows:ledger -->
 
 | File | Change |
 | ---- | ------ |

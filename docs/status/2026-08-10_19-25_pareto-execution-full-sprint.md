@@ -276,6 +276,8 @@ The file currently uses `lars@example.com` as a placeholder. I cannot determine 
 
 ## Session Metrics
 
+<!-- check-rows:ledger -->
+
 | Metric | Value |
 |--------|-------|
 | Tasks planned | 27 medium + 63 fine (from Pareto plan) |

@@ -1,5 +1,6 @@
 // Two-phase detection engine: filename phase (zero I/O), optional content
 // phase, trace-aware results, config-aware sqlc pre-check, and file reading.
+
 package gogenfilter
 
 import (

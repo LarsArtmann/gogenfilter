@@ -10,6 +10,7 @@ import (
 // INCLUDE/EXCLUDE PATTERNS — As a user, I want to scope which files
 // are considered for filtering.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("Include and exclude patterns", func() {
 	ginkgo.Describe("Include patterns", func() {
 		ginkgo.When("a file matches include pattern and is generated", func() {

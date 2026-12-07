@@ -11,6 +11,8 @@
 
 Every item below is verifiably green in this session's final gate run (`nix flake check` → "all checks passed", exit 0).
 
+<!-- check-rows:ledger -->
+
 | # | Item | Evidence | Scope |
 |---|------|----------|-------|
 | a1 | **Original 5-file diff assessed and completed correctly** — the uncommitted `//nolint:` removals were validated (build/vet/test/lint) and their leftover artifacts fixed (2 stray blank lines in `cmd/gendocs/integration_test.go` that caused `whitespace` + `wsl_v5` findings) | golangci-lint 0 issues; full suite `ok` | `cmd/gendocs/integration_test.go` |
@@ -26,6 +28,8 @@ Every item below is verifiably green in this session's final gate run (`nix flak
 
 ## b) PARTIALLY DONE
 
+<!-- check-rows:ledger -->
+
 | # | Item | Works now | Remaining | Blocker | Effort |
 |---|------|-----------|-----------|---------|--------|
 | b1 | **Go 1.27 migration** | go.mod, flake, CI pins, gates all green locally | CI has not executed the new workflow files (needs push); cross-platform (darwin) Nix checks not evaluated (`nix flake check` warned: omitted aarch64-darwin, aarch64-linux, x86_64-darwin); benchmark baselines will shift | push permission (see g1) | S |
@@ -36,6 +40,8 @@ Every item below is verifiably green in this session's final gate run (`nix flak
 ## c) NOT STARTED
 
 Grounded in this session's observations + pre-existing TODO_LIST (no new research performed, per instructions).
+
+<!-- check-rows:ledger -->
 
 | # | Item | Why not started | Still wanted? |
 |---|------|-----------------|---------------|
@@ -49,6 +55,8 @@ Grounded in this session's observations + pre-existing TODO_LIST (no new researc
 ## d) TOTALLY FUCKED UP
 
 Radical honesty — including my own mistakes this session.
+
+<!-- check-rows:ledger -->
 
 | # | What is broken | Severity | Root cause | Mitigation |
 |---|----------------|----------|-----------|------------|
@@ -76,6 +84,8 @@ Radical honesty — including my own mistakes this session.
 ## f) TOP 50 THINGS WE SHOULD GET DONE NEXT
 
 Brainstorm ranked by impact, tagged for `docs-health` HARVEST (Impact / Effort: S<30min, M 30min–2h, L>2h / Category). Items 1–10 are the real queue; 11–50 are ROADMAP fuel.
+
+<!-- check-rows:ledger -->
 
 | # | Task | Impact | Effort | Category |
 |---|------|--------|--------|----------|

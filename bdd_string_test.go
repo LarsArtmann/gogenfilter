@@ -9,6 +9,7 @@ import (
 // ═══════════════════════════════════════════════════════════════════════
 // STRING REPRESENTATIONS — As a debugger, I want readable string output.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("String representations", func() {
 	ginkgo.When("Filter is disabled", func() {
 		ginkgo.It("String returns 'Filter(disabled)'", func() {

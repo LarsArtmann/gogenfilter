@@ -15,6 +15,7 @@ import (
 // DETECTING GENERATED CODE — As a linter author, I want to detect
 // auto-generated files so I can skip them during analysis.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("Detecting generated code", func() {
 	ginkgo.DescribeTable(
 		"detects each generator by content",
@@ -166,6 +167,7 @@ var _ = ginkgo.Describe("Detecting generated code", func() {
 // DETECTING FROM io.Reader — As a user streaming file content,
 // I want to detect generation without reading into a string first.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("Detecting from io.Reader", func() {
 	ginkgo.When("reader contains generated content", func() {
 		ginkgo.It("detects the reason", func() {

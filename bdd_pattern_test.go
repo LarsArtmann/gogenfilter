@@ -10,6 +10,7 @@ import (
 // PATTERN MATCHING — As a user, I want glob patterns to match file paths
 // so I can include/exclude specific files from filtering.
 // ═══════════════════════════════════════════════════════════════════════
+
 var _ = ginkgo.Describe("Pattern matching", func() {
 	ginkgo.DescribeTable(
 		"matches patterns correctly",

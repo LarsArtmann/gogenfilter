@@ -11,6 +11,8 @@ CodSpeed was evaluated and effectively ruled out for Lars's constraints (closed-
 
 ## a) FULLY DONE
 
+<!-- check-rows:ledger -->
+
 | # | Item | Evidence / basis |
 |---|------|------------------|
 | 1 | **CodSpeed self-hosting verdict: not self-hostable.** Dashboard (app.codspeed.io) is closed-source SaaS; no on-prem offering advertised. CLI is open source and even has `--upload-url` / `CODSPEED_UPLOAD_URL` + profile plumbing "for on-premises installations", but no server software is public. No local-only compare/trend mode. | Live research: repo, docs (codspeed.io/docs), CLI source (`src/cli/shared.rs`, `src/config.rs`) |
