@@ -4,6 +4,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/LarsArtmann/gogenfilter/v3"
@@ -197,11 +198,44 @@ func replaceSectionInline(content, startMarker, endMarker, replacement string) s
 	return before + replacement + after
 }
 
-// writeFile is a wrapper around os.WriteFile for consistent error wrapping.
+// writeFile writes data to path atomically: a crash mid-write cannot leave a
+// half-written documentation file behind, because the bytes land in a sibling
+// temp file that is renamed into place only once fully written.
 func writeFile(path string, data []byte) error {
-	err := os.WriteFile(path, data, filePerm) //nolint:gosec // build-time tool writes known paths
+	tmp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".tmp")
 	if err != nil {
+		return fmt.Errorf("create temp file for %s: %w", path, err)
+	}
+
+	tmpName := tmp.Name()
+
+	cleanup := func() {
+		_ = tmp.Close()
+		_ = os.Remove(tmpName)
+	}
+
+	if _, err := tmp.Write(data); err != nil {
+		cleanup()
+
 		return fmt.Errorf("write %s: %w", path, err)
+	}
+
+	if err := tmp.Chmod(filePerm); err != nil {
+		cleanup()
+
+		return fmt.Errorf("chmod %s: %w", path, err)
+	}
+
+	if err := tmp.Close(); err != nil {
+		_ = os.Remove(tmpName)
+
+		return fmt.Errorf("close %s: %w", path, err)
+	}
+
+	if err := os.Rename(tmpName, path); err != nil {
+		_ = os.Remove(tmpName)
+
+		return fmt.Errorf("rename temp file into %s: %w", path, err)
 	}
 
 	return nil
