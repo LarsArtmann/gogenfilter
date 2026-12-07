@@ -49,11 +49,10 @@
       # md-go-validator's own flake publishes a stale vendorHash, so it cannot
       # build as-is. We build it from the pinned input source with our go 1.27
       # module builder instead. The package definition (and its single hash)
-      # lives in nix/mdgo.nix, which website/flake.nix imports too.
+      # lives in nix/mdgo.nix, which website/flake.nix calls too.
       mkMdgo =
         pkgs:
-        import ./nix/mdgo.nix {
-          inherit pkgs lib;
+        pkgs.callPackage ./nix/mdgo.nix {
           src = md-go-validator.outPath or md-go-validator;
           version = md-go-validator.shortRev or "dev";
         };

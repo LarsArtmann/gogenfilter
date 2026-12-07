@@ -1,17 +1,17 @@
 # Single source of truth for the md-go-validator build.
 #
-# Both the root flake and website/flake.nix import this file, so the
+# Both the root flake and website/flake.nix call this file, so the
 # vendored-dependency hash exists exactly once in the repository. The
 # upstream flake is not consumed as a package: its committed vendorHash is
 # stale, so it cannot build. Each consuming flake passes its own pinned
 # input source, which keeps the fixed-output hash identical.
 {
-  pkgs,
-  lib ? pkgs.lib,
+  lib,
+  buildGo127Module,
   src,
   version ? "dev",
 }:
-pkgs.buildGo127Module {
+buildGo127Module {
   pname = "md-go-validator";
   inherit version src;
   # Go module dependencies fetched through the proxy; the hash covers
