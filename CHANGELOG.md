@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **`nix/mdgo.nix` — one shared md-go-validator definition.** The root flake and `website/flake.nix` both build `md-go-validator` from their pinned input source through this file, so its Go vendor hash exists exactly once instead of in three drifting copies. The root flake exposes it as `packages.md-go-validator`, which lets tooling witness the fixed-output hash instead of it hiding inside the devShell.
+- **`ScanProject` reports the collected-file phase directly** — `collectGoFiles` returns the branded `*ScanError` instead of a bare `error` that the caller wrapped in a second `*ScanError`.
+
+### Changed
+
+- **Documentation generation writes atomically** — `cmd/gendocs` writes each generated artifact to a sibling temp file and renames it into place, so a crash mid-write can no longer truncate `README.md`, `doc.go` or `generators.json`.
+- **Website dependencies pinned past known advisories** — the pnpm `overrides` now live in `website/pnpm-workspace.yaml` (the only place pnpm 11 reads them; the copy in `package.json` was inert npm syntax) and force `fast-uri >=3.1.9`, `undici >=8.12.2`, `sharp >=0.35.5`, `source-map-js >=1.2.2` and `postcss-selector-parser >=6.1.5`. `pnpm audit` is clean.
+- **Dependabot configuration matches the real module layout** — entries cover the root Go module, the `plugin/` Go module and the website (npm ecosystem, which is how Dependabot supports pnpm), each with minor/patch groups so routine bumps no longer flood the PR queue. The stray root `package.json` that implied a fourth ecosystem is gone.
+- **Source and test files split below the 500-line size gate** — the detection, filter and sqlc engines, the gendocs generators, and the test suites were split into topic files. Pure moves: no behavior, API or test change.
+
+### Fixed
+
+- **`release.yml` gained the fleet-required `concurrency` guard** and `ci.yml`/`benchmark.yml` pin `GOTOOLCHAIN` to an exact patch (`go1.27.4`); `local` is rejected by the fleet workflow policy.
+- **`SECURITY.md` advisory link** pointed at `github.com/lars/gogenfilter` (404) and now points at `github.com/LarsArtmann/gogenfilter`.
+- **`website` import-path CI step reads files through a `while read` loop**, so the accumulated error list survives the loop instead of being lost in a subshell.
+
+## [v3.7.0] — 2026-11-03
+
+### Changed
+
+- **Sentinel errors are declared as `error`.** `ErrProjectRootNotFound`, `ErrProjectRootInvalidPath`, `ErrInvalidFilterOption`, `ErrFileRead` and the `ErrSQLCConfig*` family are typed `error` rather than their concrete pointer types, so `errors.Is` is the only matching path a caller can rely on. Resolution by `ErrorCode` is unchanged.
+- **Toolchain, linter and dependency refresh** — Go 1.27 series, golangci-lint v2.14.0 kept in parity between the nix dev shell and CI (`*_v5` linter names), formatter output applied repo-wide, and the CI pipeline ported to Forgejo Actions.
+
 ## [v3.6.1] — 2026-09-18
 
 ### Fixed

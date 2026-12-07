@@ -16,7 +16,7 @@
 - **`FilterResult` with trace**: `FilterDetailed()` returns trace info for debugging
 - **Batch filtering**: `FilterPaths()` for multi-file processing
 - **SQLC config discovery**: v1 and v2 config formats, Go/JSON/Codegen output dirs
-- **`**`glob patterns**: include/exclude via`doublestar/v4`
+- **`**`glob patterns**: include/exclude via `doublestar/v4`
 
 ### Test Suite (148 tests, 0 failures, 99.8% coverage)
 

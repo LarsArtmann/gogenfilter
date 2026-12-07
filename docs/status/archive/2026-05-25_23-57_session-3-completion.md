@@ -32,7 +32,7 @@
 
 ### Magic Strings → Named Constants
 
-`detection.go`: 13 magic strings extracted to named constants, 2 inline `[]string` lists extracted to package `var`s:
+`detection.go`: 13 magic strings extracted to named constants, 2 inline `[]string` lists extracted to package-level `var` declarations:
 
 - `sqlcGenerateComment`, `sqlcVersionBlock`, `sqlcAPIPrefix`
 - `templComponent`, `templRenderSig`

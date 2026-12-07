@@ -217,7 +217,8 @@ Nothing. All gates pass. No regressions introduced.
 ## ~~g) Questions I Cannot Answer Myself~~
 
 1. ~~**Should the feedback file be moved to a `docs/feedback/processed/` directory now that it's
-   implemented?**~~ Still open — added to TODO_LIST (API Polish section).
+   implemented?**~~ done at `ac2e9d2` — both feedback docs moved to `docs/feedback/processed/` (the
+   `docs/feedback/new/` queue is empty).
 
 2. ~~**Should I bump the version and tag a release now (v3.4.0), or wait for more changes to batch
    into the release?**~~ done at `c3a3d84` — released as v3.4.0.

@@ -4,10 +4,7 @@
 
 <p align="center">
 <a href="https://pkg.go.dev/github.com/LarsArtmann/gogenfilter/v3"><img src="https://pkg.go.dev/badge/github.com/LarsArtmann/gogenfilter/v3.svg" alt="Go Reference"></a>
-<a href="https://github.com/LarsArtmann/gogenfilter/actions/workflows/ci.yml"><img src="https://github.com/LarsArtmann/gogenfilter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-
 </p>
 
 <p align="center">
