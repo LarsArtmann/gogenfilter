@@ -101,9 +101,59 @@ func formatMarkdownTable(rows [][]string) string {
 		return ""
 	}
 
-	numCols := len(rows[0])
+	widths := columnWidths(rows)
 
-	widths := make([]int, numCols)
+	return renderTable(rows, widths)
+}
+
+// renderTable renders rows padded to widths, inserting the header separator row
+// after the first row.
+func renderTable(rows [][]string, widths []int) string {
+	var builder strings.Builder
+
+	for rowIdx, row := range rows {
+		builder.WriteString(markdownRow(paddedCells(row, widths)))
+
+		if rowIdx == 0 {
+			builder.WriteString(markdownRow(separatorCells(widths)))
+		}
+	}
+
+	return builder.String()
+}
+
+// paddedCells pads one row's cells to the column widths. Missing trailing cells
+// (a ragged row) become spaces so every rendered row has the same column count.
+func paddedCells(row []string, widths []int) []string {
+	bounded := row[:min(len(row), len(widths))]
+	cells := make([]string, len(widths)) //nolint:makezero
+
+	for i := range cells {
+		if i < len(bounded) {
+			cells[i] = padRight(bounded[i], widths[i])
+		} else {
+			cells[i] = strings.Repeat(" ", widths[i])
+		}
+	}
+
+	return cells
+}
+
+// separatorCells renders the markdown header separator row.
+func separatorCells(widths []int) []string {
+	cells := make([]string, len(widths)) //nolint:makezero
+	for i, w := range widths {
+		cells[i] = strings.Repeat("-", w)
+	}
+
+	return cells
+}
+
+// columnWidths returns the widest cell length per column across all rows. Rows
+// shorter than the header are ignored; ragged rows never index out of bounds.
+func columnWidths(rows [][]string) []int {
+	numCols := len(rows[0])
+	widths := make([]int, numCols) //nolint:makezero // indexed by column, never appended
 
 	for _, row := range rows {
 		for i, cell := range row[:min(len(row), numCols)] {
@@ -111,32 +161,7 @@ func formatMarkdownTable(rows [][]string) string {
 		}
 	}
 
-	var builder strings.Builder
-
-	for rowIdx, row := range rows {
-		bounded := row[:min(len(row), numCols)]
-		cells := make([]string, numCols) //nolint:makezero
-		for i := range cells {
-			if i < len(bounded) {
-				cells[i] = padRight(bounded[i], widths[i])
-			} else {
-				cells[i] = strings.Repeat(" ", widths[i])
-			}
-		}
-
-		builder.WriteString(markdownRow(cells))
-
-		if rowIdx == 0 {
-			sep := make([]string, len(widths)) //nolint:makezero
-			for i, w := range widths {
-				sep[i] = strings.Repeat("-", w)
-			}
-
-			builder.WriteString(markdownRow(sep))
-		}
-	}
-
-	return builder.String()
+	return widths
 }
 
 // markdownRow joins cells into a markdown table row, escaping any pipe characters

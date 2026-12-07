@@ -1,3 +1,10 @@
+> **Live remainder:** archived 2026-12-07 by the docs-health cadence ritual — the corpus held 19
+> live reports and the oldest was 140 days old, far past the 21-day archive bar. Content is
+> unchanged: this is a point-in-time snapshot. Verdicts: items already carrying a `done at`
+> marker keep it; every other item was left UNSTRUCK on purpose (no evidence of completion was
+> found), so treat the unmarked items as history, not as a live backlog. Open §f items retained:
+> 50. Owning living docs for this report's forward work: `TODO_LIST.md` ("Website"), `ROADMAP.md`.
+
 # Status Report — Round 2: Messaging Clarity + Polish + Verification
 
 **Date:** 2026-07-20 12:36  

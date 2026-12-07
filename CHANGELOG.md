@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **The markdown link checker is covered by a pytest suite** — `tests/test_check_markdown_links.py` pins which links count (relative only), which are skipped (anchors, external, absolute site paths), and that fenced code blocks are ignored; the script grew an optional root argument so the gate is testable, and its unused `should_skip` helper is gone.
 - **Documentation generation writes atomically** — `cmd/gendocs` writes each generated artifact to a sibling temp file and renames it into place, so a crash mid-write can no longer truncate `README.md`, `doc.go` or `generators.json`.
 - **Website dependencies pinned past known advisories** — the pnpm `overrides` now live in `website/pnpm-workspace.yaml` (the only place pnpm 11 reads them; the copy in `package.json` was inert npm syntax) and force `fast-uri >=3.1.9`, `undici >=8.12.2`, `sharp >=0.35.5`, `source-map-js >=1.2.2` and `postcss-selector-parser >=6.1.5`. `pnpm audit` is clean.
 - **Dependabot configuration matches the real module layout** — entries cover the root Go module, the `plugin/` Go module and the website (npm ecosystem, which is how Dependabot supports pnpm), each with minor/patch groups so routine bumps no longer flood the PR queue. The stray root `package.json` that implied a fourth ecosystem is gone.

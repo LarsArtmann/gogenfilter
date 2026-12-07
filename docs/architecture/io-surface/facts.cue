@@ -5,7 +5,7 @@
 package io_surface
 
 audit: {
-	commit: "904e437-dirty"
+	commit: "0515399-dirty"
 	date:   "2026-12-07"
 	claims: 9
 	method: "io-surface extract (AST, stdlib-only)"
@@ -35,7 +35,7 @@ scope: {
 sites: {
 	"cmd/gendocs.generateDetectionMDX": {
 		location: [
-			"cmd/gendocs/generate.go:119",
+			"cmd/gendocs/generate.go:120",
 		]
 		family: "file-read"
 		facts: {
@@ -44,7 +44,7 @@ sites: {
 	}
 	"cmd/gendocs.generateDocGo": {
 		location: [
-			"cmd/gendocs/generate.go:147",
+			"cmd/gendocs/generate.go:148",
 		]
 		family: "file-read"
 		facts: {
@@ -53,7 +53,7 @@ sites: {
 	}
 	"cmd/gendocs.generateGeneratorsMDX": {
 		location: [
-			"cmd/gendocs/generate.go:102",
+			"cmd/gendocs/generate.go:103",
 		]
 		family: "file-read"
 		facts: {
@@ -62,7 +62,7 @@ sites: {
 	}
 	"cmd/gendocs.generateReadme": {
 		location: [
-			"cmd/gendocs/generate.go:42",
+			"cmd/gendocs/generate.go:43",
 		]
 		family: "file-read"
 		facts: {
@@ -71,11 +71,11 @@ sites: {
 	}
 	"cmd/gendocs.writeFile": {
 		location: [
-			"cmd/gendocs/markdown.go:190",
-			"cmd/gendocs/markdown.go:199",
-			"cmd/gendocs/markdown.go:215",
-			"cmd/gendocs/markdown.go:220",
-			"cmd/gendocs/markdown.go:221",
+			"cmd/gendocs/markdown.go:216",
+			"cmd/gendocs/markdown.go:225",
+			"cmd/gendocs/markdown.go:241",
+			"cmd/gendocs/markdown.go:246",
+			"cmd/gendocs/markdown.go:247",
 		]
 		family: "file-write"
 		facts: {

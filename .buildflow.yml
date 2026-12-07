@@ -1,6 +1,8 @@
 # BuildFlow Configuration
 # See: https://github.com/larsartmann/buildflow
-# detection.go is ~471 lines (detector table + constants).
+# 500 lines per Go file. The detection/filter/sqlc engines, cmd/gendocs and the
+# test suites were split into topic files in 2026-12-07 to stay under it; put
+# new code in a topic file rather than growing a file past the cap.
 max_file_size: 500
 
 # Only FIXME/BUG-class markers fail.

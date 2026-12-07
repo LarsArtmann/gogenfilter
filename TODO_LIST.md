@@ -99,19 +99,19 @@ step. Order matters: flip → push/verify → secrets → drill → cutover.
       `release.yml` implements it as a soft skip when the secret is absent) and confirm D3
       (Lighthouse CI killed) still holds. Evidence gap: no decision record since 2026-10-25.
       _Priority: LOW | Effort: 10 min | Needs: user decision | Source:
-      `docs/status/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.44; D2/D3 in
+      `docs/status/archive/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.44; D2/D3 in
       `.forgejo/workflows/release.yml:11` and TODO_LIST "CI / Process"_
 - [ ] **Decide the benchmark trigger policy** — decide whether `.forgejo/workflows/benchmark.yml`
       should also run on the weekly canary schedule for drift detection, instead of only on push
       (`**.go`, `go.mod`) + manual dispatch.
       _Priority: LOW | Effort: 15 min | Source:
-      `docs/status/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.25; evidence:
+      `docs/status/archive/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.25; evidence:
       `.forgejo/workflows/benchmark.yml:12`_
 - [ ] **Add a smoke workflow** — a trivial always-green job (`.forgejo/workflows/smoke.yml`) as the
       canonical first canary for future workflow changes, so a broken runner or workflow syntax fails
       there instead of inside a real gate.
       _Priority: LOW | Effort: 15 min | Source:
-      `docs/status/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.30; evidence:
+      `docs/status/archive/2026-10-31_06-16_forgejo-migration-status-and-self-critique.md` §f.30; evidence:
       `.forgejo/workflows/` carries only benchmark/ci/probe/release/website_
 - [ ] **Optional hardening** — add `gogenfilter` to `SystemNix` `forgejo.canonicalRepos` (declarative
       push-mirror re-attachment; currently unused, S-1599 gated), attic nix-cache secrets for
@@ -119,7 +119,7 @@ step. Order matters: flip → push/verify → secrets → drill → cutover.
       #14843).
       _Priority: LOW | Effort: 30 min_
 - [ ] **1-week post-cutover retro** — deploy reliability, zombie runs, capacity contention;
-      annotate `docs/status/2026-10-25_16-57_forgejo-migration-assessment-self-review.md`.
+      annotate `docs/status/archive/2026-10-25_16-57_forgejo-migration-assessment-self-review.md`.
       _Priority: LOW | Effort: 30 min | Needs: 1 week_
 
 ## Dependencies / Security

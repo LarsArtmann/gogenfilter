@@ -6,7 +6,7 @@ Exits 1 if any broken links are found. Ignores:
 - Anchor-only links (#section)
 - GitHub generated URLs in README badges
 
-Usage: scripts/check-markdown-links.py
+Usage: scripts/check-markdown-links.py [root]
 """
 
 from __future__ import annotations
@@ -30,15 +30,6 @@ SKIP_DIRS = {
     "vendor",
     "__pycache__",
 }
-
-
-def should_skip(path: Path, root: Path) -> bool:
-    """Check if a path is in a skip directory."""
-    try:
-        rel = path.relative_to(root)
-    except ValueError:
-        return True
-    return any(part in SKIP_DIRS for part in rel.parts)
 
 
 def strip_code_blocks(content: str) -> str:
@@ -108,8 +99,10 @@ def check_links(root: Path) -> tuple[int, int]:
     return total, len(broken)
 
 
-def main() -> int:
-    root = Path(__file__).resolve().parent.parent
+def main(argv: list[str] | None = None) -> int:
+    """Check the repo (or an explicit root given as the first argument)."""
+    args = sys.argv[1:] if argv is None else argv
+    root = Path(args[0]).resolve() if args else Path(__file__).resolve().parent.parent
     _, broken = check_links(root)
     return 1 if broken > 0 else 0
 
