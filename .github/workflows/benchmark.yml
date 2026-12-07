@@ -19,7 +19,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GOTOOLCHAIN: local
+  # Exact patch, per fleet policy (cue-vet #CIWorkflow); `local` is rejected.
+  GOTOOLCHAIN: go1.27.4
 
 jobs:
   benchmark:

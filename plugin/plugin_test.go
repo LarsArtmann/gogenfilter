@@ -13,12 +13,12 @@ func TestNew(t *testing.T) {
 	t.Run("empty settings defaults to all generators", func(t *testing.T) {
 		t.Parallel()
 
-		p, err := New(nil)
+		pluginUnderTest, err := New(nil)
 		if err != nil {
 			t.Fatalf("New() error: %v", err)
 		}
 
-		if p == nil {
+		if pluginUnderTest == nil {
 			t.Fatal("New() returned nil plugin")
 		}
 	})
@@ -30,18 +30,18 @@ func TestNew(t *testing.T) {
 			"generators": []any{"sqlc", "templ"},
 		}
 
-		p, err := New(conf)
+		pluginUnderTest, err := New(conf)
 		if err != nil {
 			t.Fatalf("New() error: %v", err)
 		}
 
-		gp, ok := p.(*gogenfilterPlugin)
+		concrete, ok := pluginUnderTest.(*gogenfilterPlugin)
 		if !ok {
-			t.Fatalf("New() returned wrong type: %T", p)
+			t.Fatalf("New() returned wrong type: %T", pluginUnderTest)
 		}
 
-		if len(gp.settings.Generators) != 2 {
-			t.Errorf("expected 2 generators, got %d", len(gp.settings.Generators))
+		if len(concrete.settings.Generators) != 2 {
+			t.Errorf("expected 2 generators, got %d", len(concrete.settings.Generators))
 		}
 	})
 
@@ -52,18 +52,18 @@ func TestNew(t *testing.T) {
 			"exclude-paths": []any{"vendor/**", "**/testdata/**"},
 		}
 
-		p, err := New(conf)
+		pluginUnderTest, err := New(conf)
 		if err != nil {
 			t.Fatalf("New() error: %v", err)
 		}
 
-		gp, ok := p.(*gogenfilterPlugin)
+		concrete, ok := pluginUnderTest.(*gogenfilterPlugin)
 		if !ok {
-			t.Fatalf("New() returned wrong type: %T", p)
+			t.Fatalf("New() returned wrong type: %T", pluginUnderTest)
 		}
 
-		if len(gp.settings.ExcludePaths) != 2 {
-			t.Errorf("expected 2 exclude paths, got %d", len(gp.settings.ExcludePaths))
+		if len(concrete.settings.ExcludePaths) != 2 {
+			t.Errorf("expected 2 exclude paths, got %d", len(concrete.settings.ExcludePaths))
 		}
 	})
 }
@@ -71,9 +71,9 @@ func TestNew(t *testing.T) {
 func TestGetLoadMode(t *testing.T) {
 	t.Parallel()
 
-	p := &gogenfilterPlugin{}
+	pluginUnderTest := &gogenfilterPlugin{}
 
-	if mode := p.GetLoadMode(); mode != register.LoadModeSyntax {
+	if mode := pluginUnderTest.GetLoadMode(); mode != register.LoadModeSyntax {
 		t.Errorf("GetLoadMode() = %q, want %q", mode, register.LoadModeSyntax)
 	}
 }
@@ -84,9 +84,9 @@ func TestBuildAnalyzers(t *testing.T) {
 	t.Run("with default settings", func(t *testing.T) {
 		t.Parallel()
 
-		p := &gogenfilterPlugin{}
+		pluginUnderTest := &gogenfilterPlugin{}
 
-		analyzers, err := p.BuildAnalyzers()
+		analyzers, err := pluginUnderTest.BuildAnalyzers()
 		if err != nil {
 			t.Fatalf("BuildAnalyzers() error: %v", err)
 		}
@@ -103,7 +103,7 @@ func TestBuildAnalyzers(t *testing.T) {
 			t.Error("analyzer Run function is nil")
 		}
 
-		if p.filter == nil {
+		if pluginUnderTest.filter == nil {
 			t.Error("filter was not initialized")
 		}
 	})
@@ -111,13 +111,13 @@ func TestBuildAnalyzers(t *testing.T) {
 	t.Run("with specific generators", func(t *testing.T) {
 		t.Parallel()
 
-		p := &gogenfilterPlugin{
+		pluginUnderTest := &gogenfilterPlugin{
 			settings: Settings{
 				Generators: []string{string(gogenfilter.FilterSQLC)},
 			},
 		}
 
-		analyzers, err := p.BuildAnalyzers()
+		analyzers, err := pluginUnderTest.BuildAnalyzers()
 		if err != nil {
 			t.Fatalf("BuildAnalyzers() error: %v", err)
 		}
@@ -130,13 +130,13 @@ func TestBuildAnalyzers(t *testing.T) {
 	t.Run("with exclude patterns", func(t *testing.T) {
 		t.Parallel()
 
-		p := &gogenfilterPlugin{
+		pluginUnderTest := &gogenfilterPlugin{
 			settings: Settings{
 				ExcludePaths: []string{"vendor/**"},
 			},
 		}
 
-		analyzers, err := p.BuildAnalyzers()
+		analyzers, err := pluginUnderTest.BuildAnalyzers()
 		if err != nil {
 			t.Fatalf("BuildAnalyzers() error: %v", err)
 		}
@@ -153,9 +153,9 @@ func TestBuildFilterOptions(t *testing.T) {
 	t.Run("default uses FilterAll", func(t *testing.T) {
 		t.Parallel()
 
-		p := &gogenfilterPlugin{}
+		pluginUnderTest := &gogenfilterPlugin{}
 
-		_, err := p.buildFilterOptions()
+		_, err := pluginUnderTest.buildFilterOptions()
 		if err != nil {
 			t.Fatalf("buildFilterOptions() error: %v", err)
 		}
@@ -164,7 +164,7 @@ func TestBuildFilterOptions(t *testing.T) {
 	t.Run("specific generators", func(t *testing.T) {
 		t.Parallel()
 
-		p := &gogenfilterPlugin{
+		pluginUnderTest := &gogenfilterPlugin{
 			settings: Settings{
 				Generators: []string{
 					string(gogenfilter.FilterSQLC),
@@ -173,7 +173,7 @@ func TestBuildFilterOptions(t *testing.T) {
 			},
 		}
 
-		_, err := p.buildFilterOptions()
+		_, err := pluginUnderTest.buildFilterOptions()
 		if err != nil {
 			t.Fatalf("buildFilterOptions() error: %v", err)
 		}
@@ -194,16 +194,16 @@ func TestPluginRegistration(t *testing.T) {
 	}
 
 	// Verify it creates a valid plugin
-	p, err := fn(nil)
+	created, err := fn(nil)
 	if err != nil {
 		t.Fatalf("plugin factory error: %v", err)
 	}
 
-	if p == nil {
+	if pluginUnderTest == nil {
 		t.Fatal("plugin factory returned nil")
 	}
 
-	if mode := p.GetLoadMode(); mode != register.LoadModeSyntax {
+	if mode := pluginUnderTest.GetLoadMode(); mode != register.LoadModeSyntax {
 		t.Errorf("GetLoadMode() = %q, want %q", mode, register.LoadModeSyntax)
 	}
 }

@@ -1,6 +1,7 @@
 version: 2
 
 updates:
+  # Primary Go module (root).
   - package-ecosystem: gomod
     directory: /
     schedule:
@@ -14,8 +15,39 @@ updates:
     open-pull-requests-limit: 3
     auto-rebase:
       enabled: true
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
-  - package-ecosystem: pnpm
+  # The golangci-lint module plugin is its own Go module.
+  - package-ecosystem: gomod
+    directory: /plugin
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: deps(go-plugin)
+    labels:
+      - dependencies
+      - go
+    open-pull-requests-limit: 3
+    auto-rebase:
+      enabled: true
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  # Website dependencies. Dependabot's pnpm support runs under the npm
+  # ecosystem; "pnpm" is not a package-ecosystem value.
+  - package-ecosystem: npm
     directory: /website
     schedule:
       interval: weekly
@@ -28,6 +60,13 @@ updates:
     open-pull-requests-limit: 3
     auto-rebase:
       enabled: true
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
@@ -42,3 +81,10 @@ updates:
     open-pull-requests-limit: 3
     auto-rebase:
       enabled: true
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch

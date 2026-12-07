@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
 
+# Fleet release policy: one publish at a time per ref, never cancelling an
+# in-flight release (a racing tag push must not collide with a live publish).
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
