@@ -36,7 +36,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GOTOOLCHAIN: local
+  # setup-go's version manifest lags new Go patches, and fleet policy pins an
+  # exact patch here; local was rejected by cue-vet (#CIWorkflow).
+  GOTOOLCHAIN: go1.27.4
 
 jobs:
   test:
