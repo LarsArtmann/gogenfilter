@@ -16,13 +16,11 @@ output:
   formats: {}
 linters:
   enable:
-    - arangolint
     - asasalint
     - asciicheck
     - bidichk
     - bodyclose
     - canonicalheader
-    - clickhouselint
     - containedctx
     - contextcheck
     - copyloopvar
@@ -259,6 +257,7 @@ linters:
         - filepath\.
         - compress/gzip
         - \(context\.Context\)\.Err
+        - github\.com/larsartmann/([^/]+/pkg/errors|go-error-family)\.
       ignore-sigs:
         - .Errorf(
         - errors.New(
