@@ -6,24 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Added
+### Fixed
 
-- **`nix/mdgo.nix` — one shared md-go-validator definition.** The root flake and `website/flake.nix` both build `md-go-validator` from their pinned input source through this file, so its Go vendor hash exists exactly once instead of in three drifting copies. The root flake exposes it as `packages.md-go-validator`, which lets tooling witness the fixed-output hash instead of it hiding inside the devShell.
-- **`ScanProject` reports the collected-file phase directly** — `collectGoFiles` returns the branded `*ScanError` instead of a bare `error` that the caller wrapped in a second `*ScanError`.
+- **`ScanProject` no longer returns a `ScanError` nested inside a second `ScanError`** when walking the filesystem for `.go` files fails. The message used to carry the brand twice (`[gogenfilter:scan_walk] scan collect failed: [gogenfilter:scan_walk] scan walk failed: <cause>`); it now reads `[gogenfilter:scan_walk] scan collect failed: <cause>`. `errors.Is(err, ErrScanWalk)`, `ErrorCode()` (`CodeScanWalk`) and `Phase` (`collect`) are unchanged; only the redundant inner error is gone from the unwrap chain.
 
 ### Changed
 
-- **The markdown link checker is covered by a pytest suite** — `tests/test_check_markdown_links.py` pins which links count (relative only), which are skipped (anchors, external, absolute site paths), and that fenced code blocks are ignored; the script grew an optional root argument so the gate is testable, and its unused `should_skip` helper is gone.
-- **Documentation generation writes atomically** — `cmd/gendocs` writes each generated artifact to a sibling temp file and renames it into place, so a crash mid-write can no longer truncate `README.md`, `doc.go` or `generators.json`.
-- **Website dependencies pinned past known advisories** — the pnpm `overrides` now live in `website/pnpm-workspace.yaml` (the only place pnpm 11 reads them; the copy in `package.json` was inert npm syntax) and force `fast-uri >=3.1.9`, `undici >=8.12.2`, `sharp >=0.35.5`, `source-map-js >=1.2.2` and `postcss-selector-parser >=6.1.5`. `pnpm audit` is clean.
-- **Dependabot configuration matches the real module layout** — entries cover the root Go module, the `plugin/` Go module and the website (npm ecosystem, which is how Dependabot supports pnpm), each with minor/patch groups so routine bumps no longer flood the PR queue. The stray root `package.json` that implied a fourth ecosystem is gone.
-- **Source and test files split below the 500-line size gate** — the detection, filter and sqlc engines, the gendocs generators, and the test suites were split into topic files. Pure moves: no behavior, API or test change.
-
-### Fixed
-
-- **`release.yml` gained the fleet-required `concurrency` guard** and `ci.yml`/`benchmark.yml` pin `GOTOOLCHAIN` to an exact patch (`go1.27.4`); `local` is rejected by the fleet workflow policy.
-- **`SECURITY.md` advisory link** pointed at `github.com/lars/gogenfilter` (404) and now points at `github.com/LarsArtmann/gogenfilter`.
-- **`website` import-path CI step reads files through a `while read` loop**, so the accumulated error list survives the loop instead of being lost in a subshell.
+- **`cmd/gendocs` writes its generated files atomically.** `go generate ./...` now writes each of the five artifacts (`README.md`, `doc.go`, `generators.json`, `generators.mdx`, `detection.mdx`) to a sibling temp file and renames it into place, so a crash mid-write can no longer truncate a half-written file (a hard kill may leave a stray `.<name>.tmp` file instead). Because each file is recreated rather than overwritten, its mode is reset to `0600` (an existing file used to keep its previous mode), and write failures now surface as `create temp file for ...` or `rename temp file into ...` errors. Generated content is unchanged.
+- **The golangci-lint plugin wraps setup errors with context.** `BuildAnalyzers` now reports a failing `generators` setting as `gogenfilter: build filter options: gogenfilter: enable configured generators: <cause>` instead of returning the bare `FilterConfigError`; the original error stays reachable through `errors.Is`/`errors.AsType`. The package comment now starts with `Package plugin` (it said `Package gogenfilter`), which is what pkg.go.dev shows as the package synopsis.
 
 ## [v3.7.0] — 2026-11-03
 
