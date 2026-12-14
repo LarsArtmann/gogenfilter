@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "html-validate": "^11.27.0",
+    "html-validate": "^11.28.0",
     "jscpd": "^5.4.3",
     "typescript": "^7.0.2"
   },
