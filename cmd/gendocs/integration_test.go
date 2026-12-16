@@ -58,6 +58,7 @@ func TestGoGenerateEndToEnd(t *testing.T) {
 		if err != nil {
 			t.Fatalf("could not read managed file %s: %v", name, err)
 		}
+
 		before[name] = b
 	}
 
