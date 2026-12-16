@@ -2,6 +2,7 @@ package gogenfilter
 
 import (
 	"testing"
+	"testing/fstest"
 )
 
 func TestMatchesSQLCFilenameFalsePositives(t *testing.T) {
@@ -233,6 +234,63 @@ var map_AdmissionRequest = map[string]string{
 	"": "AdmissionRequest describes the admission.Attributes for the admission request.",
 }
 `
+
+func TestSignatureTrace(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name      string
+		path      string
+		content   string
+		wantTrace string
+	}{
+		{
+			name:      "marker-less deepcopy",
+			path:      "deepcopy.go",
+			content:   deepcopySignatureContent,
+			wantTrace: "detected as deepcopy-gen via file signature",
+		},
+		{
+			name:      "gen_swagger doc",
+			path:      "types_swagger_doc_generated.go",
+			content:   swaggerDocContent,
+			wantTrace: "detected as swagger-doc via file signature",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			opts, err := WithFilterOptions(FilterAll)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			fsys := fstest.MapFS{
+				tt.path: &fstest.MapFile{Data: []byte(tt.content)},
+			}
+
+			f, err := NewFilter(opts, WithFS(fsys))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			result, err := f.FilterDetailed(tt.path)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if !result.Filtered {
+				t.Fatalf("expected %s to be filtered, trace=%q", tt.path, result.Trace)
+			}
+
+			if result.Trace != tt.wantTrace {
+				t.Errorf("trace = %q, want %q", result.Trace, tt.wantTrace)
+			}
+		})
+	}
+}
 
 func TestWireDetection(t *testing.T) {
 	t.Parallel()
