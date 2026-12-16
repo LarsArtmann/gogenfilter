@@ -160,7 +160,9 @@ var _ = ginkgo.Describe("Custom filesystem comprehensive", func() {
 				Data: []byte("/*\nCopyright 2017 The Kubernetes Authors.\n*/\n\npackage v1\n"),
 			},
 			"types_swagger_doc_generated.go": {
-				Data: []byte("package v1\n\n// AUTO-GENERATED FUNCTIONS START HERE. DO NOT EDIT.\n"),
+				Data: []byte(
+					"package v1\n\n// AUTO-GENERATED FUNCTIONS START HERE. DO NOT EDIT.\n",
+				),
 			},
 		}
 		cfg, err := gogenfilter.WithFilterOptions(gogenfilter.FilterAll)

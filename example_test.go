@@ -454,7 +454,12 @@ func (in *TableRow) DeepCopy() *TableRow {
 	// The signature does not travel: a non-deepcopy filename and a
 	// deepcopy.go with a hand-written constructor both stay unfiltered.
 	fmt.Println(gogenfilter.IsDeepcopyGenerated("handlers.go", deepcopy))
-	fmt.Println(gogenfilter.IsDeepcopyGenerated("deepcopy.go", "package main\n\nfunc NewUser() *User { return &User{} }\n"))
+	fmt.Println(
+		gogenfilter.IsDeepcopyGenerated(
+			"deepcopy.go",
+			"package main\n\nfunc NewUser() *User { return &User{} }\n",
+		),
+	)
 	// Output:
 	// true
 	// true
