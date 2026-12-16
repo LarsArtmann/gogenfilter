@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The website CI's build-state step bootstraps a missing cache tree.** `Prepare exec-allowed build state` demanded `/mnt/buildcache/ci-runner-cache/gogenfilter-web` to pre-exist before its own `mkdir -p` ever ran; once the tree was lost on the runner host, every push failed the whole website job after 60 s of futile retries (run 57 on the v3.8.0 commit included). The retry loop now attempts `mkdir -p` on each pass, so a wiped or fresh cache self-heals; transient mount unmounts still retry and fail loudly when they persist.
+
 ## [v3.8.0] — 2026-12-16
 
 ### Added
