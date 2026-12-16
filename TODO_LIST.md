@@ -1,7 +1,7 @@
 # TODO List
 
 **Updated:** 2026-12-16
-**Current version:** v3.6.1
+**Current version:** v3.8.0
 **Strategic direction:** v4 — golangci-lint plugin (see [ROADMAP.md](ROADMAP.md))
 
 > Open work only. Completed items live in [CHANGELOG.md](CHANGELOG.md); long-term ideas live in

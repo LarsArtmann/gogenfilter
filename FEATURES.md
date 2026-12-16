@@ -1,7 +1,7 @@
 # Features
 
 **Updated:** 2026-12-16 (re-verified against the current source tree; every row below still holds)
-**Version:** v3.7.0 (latest release — see `CHANGELOG.md`)
+**Version:** v3.8.0 (latest release — see `CHANGELOG.md`)
 **Source:** Code audit of all source files + website features
 
 ## Core Detection
