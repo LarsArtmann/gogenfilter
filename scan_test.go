@@ -285,3 +285,36 @@ func TestScanSQLCExclusion(t *testing.T) {
 		t.Errorf("expected sqlc exclusion in %v", result.Exclusions)
 	})
 }
+
+func TestFilterReasonExclusionPatterns(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		reason      FilterReason
+		wantPattern string
+		wantOK      bool
+	}{
+		{ReasonSQLC, `\.sql\.go$`, true},
+		{ReasonTempl, templExclusionPattern, true},
+		{ReasonDeepcopy, `(zz_generated\..*\.go|deepcopy\.go)$`, true},
+		{ReasonSwaggerDoc, `_swagger_doc_generated\.go$`, true},
+		{ReasonOapi, `\.gen\.go$`, true},
+	}
+
+	for _, tt := range tests {
+		t.Run(string(tt.reason), func(t *testing.T) {
+			t.Parallel()
+
+			pattern, ok := tt.reason.ExclusionPattern()
+			if ok != tt.wantOK || pattern != tt.wantPattern {
+				t.Errorf(
+					"ExclusionPattern() = (%q, %v), want (%q, %v)",
+					pattern,
+					ok,
+					tt.wantPattern,
+					tt.wantOK,
+				)
+			}
+		})
+	}
+}
