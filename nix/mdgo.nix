@@ -16,7 +16,7 @@ buildGo127Module {
   inherit version src;
   # Go module dependencies fetched through the proxy; the hash covers
   # exactly the go.mod/go.sum of the pinned source.
-  vendorHash = "sha256-2GlRKEX7mWWa/AYF7hxyPtgCBdtWL33t8GOc3Cw6FT4=";
+  vendorHash = "sha256-OMG4a/eZxfPBeuIBucon8DSNkBPFV88J6OWhyLdJRGc=";
   proxyVendor = true;
   GOEXPERIMENT = "jsonv2";
   # Upstream's src fileset omits testdata/, so its integration test cannot
