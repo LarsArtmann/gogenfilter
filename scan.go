@@ -64,6 +64,12 @@ const (
 // with consistent filename conventions. Used by ExclusionPattern() and deriveExclusions().
 // Generators not in this map need directory-based derivation (oapi-codegen, generic, etc.).
 //
+// Every pattern is filename-only, so some are deliberately broader than the
+// detector they mirror: ReasonDeepcopy's `deepcopy\.go$` alternative excludes
+// the hand-written deepcopy.go files that the content signature leaves
+// unfiltered. Consumers wanting detection-grade precision should filter
+// per-file with gogenfilter instead of the derived patterns.
+//
 //nolint:gochecknoglobals // immutable lookup table, never mutated
 var exclusionPatterns = map[FilterReason]string{
 	ReasonSQLC:          `\.sql\.go$`,
