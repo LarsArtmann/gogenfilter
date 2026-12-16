@@ -8,13 +8,9 @@ than 21 days, after which a report gets a `> **Live remainder:**` banner and mov
 
 ## Live reports
 
-**None as of 2026-12-07.** The cadence sweep archived the whole corpus: nothing was newer than
-2026-10-31 (37 days old at the time), so every report was already past the 21-day bar. New reports
-land here as sessions produce them.
-
-| Report | Session | Status |
-| ------ | ------- | ------ |
-| —      | —       | —      |
+| Report                                                                                                                                 | Session                              | Status                               |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------ |
+| [2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md](2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md) | Issue #104 detection fix (`c6ef204`) | Live — follow-ups in its section (f) |
 
 ## Archived reports
 
