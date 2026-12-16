@@ -71,6 +71,12 @@ jobs:
           ok=0
           for attempt in 1 2 3 4 5 6; do
             if [ -d "$WEB_STATE_ROOT" ] && [ -w "$WEB_STATE_ROOT" ]; then ok=1; break; fi
+            # Self-heal a missing tree (fresh host or wiped cache): the parent
+            # ci-runner-cache is permanent and group-writable for the runner,
+            # so mkdir succeeds whenever the mount itself is present. When a
+            # host NixOS switch transiently unmounted the mount, mkdir fails
+            # harmlessly and the next attempt retries.
+            mkdir -p "$WEB_STATE_ROOT" 2>/dev/null || true
             echo "build-state: attempt $attempt/6: $WEB_STATE_ROOT not ready (host NixOS switch can transiently unmount it), retrying in 10s"
             sleep 10
           done
