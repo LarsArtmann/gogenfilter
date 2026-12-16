@@ -92,12 +92,12 @@ jobs:
           echo "WEB_SITE=$site" >> "$GITHUB_ENV"
 
       - name: Install dependencies (pnpm via nix, store on buildcache)
-        working-directory: /mnt/buildcache/gogenfilter-web/site
         env:
           npm_config_store_dir: ${{ env.PNPM_STORE }}
         run: |
           mkdir -p "$GF_LOG" && exec > >(tee -a "$GF_LOG/${GITHUB_RUN_NUMBER}-web-run02.log") 2>&1
           set -euo pipefail
+          cd "$WEB_SITE"
           nix shell nixpkgs#nodejs_24 nixpkgs#pnpm_11 -c bash -c '
             node -v && pnpm --version
             pnpm install --frozen-lockfile
@@ -106,21 +106,21 @@ jobs:
 
       - name: pnpm audit (advisory)
         continue-on-error: true
-        working-directory: /mnt/buildcache/gogenfilter-web/site
         run: |
           mkdir -p "$GF_LOG" && exec > >(tee -a "$GF_LOG/${GITHUB_RUN_NUMBER}-web-run02.log") 2>&1
+          cd "$WEB_SITE"
           nix shell nixpkgs#pnpm_11 -c pnpm audit --audit-level=high --omit=dev
 
       - name: Typecheck (astro check)
-        working-directory: /mnt/buildcache/gogenfilter-web/site
         run: |
           mkdir -p "$GF_LOG" && exec > >(tee -a "$GF_LOG/${GITHUB_RUN_NUMBER}-web-run03.log") 2>&1
+          cd "$WEB_SITE"
           nix shell nixpkgs#nodejs_24 nixpkgs#pnpm_11 -c pnpm exec astro check
 
       - name: Build (astro build + CSP post-fix)
-        working-directory: /mnt/buildcache/gogenfilter-web/site
         run: |
           mkdir -p "$GF_LOG" && exec > >(tee -a "$GF_LOG/${GITHUB_RUN_NUMBER}-web-run04.log") 2>&1
+          cd "$WEB_SITE"
           nix shell nixpkgs#nodejs_24 nixpkgs#pnpm_11 -c pnpm run build
 
       - name: Validate documentation code blocks (md-go-validator, website flake)
@@ -130,15 +130,15 @@ jobs:
           nix run .#validate-docs
 
       - name: HTML validation
-        working-directory: /mnt/buildcache/gogenfilter-web/site
         run: |
           mkdir -p "$GF_LOG" && exec > >(tee -a "$GF_LOG/${GITHUB_RUN_NUMBER}-web-run06.log") 2>&1
+          cd "$WEB_SITE"
           nix shell nixpkgs#nodejs_24 nixpkgs#pnpm_11 -c pnpm exec html-validate --config .htmlvalidate.json "dist/**/*.html"
 
       - name: Code duplication check (jscpd via dedup.sh)
-        working-directory: /mnt/buildcache/gogenfilter-web/site
         run: |
           mkdir -p "$GF_LOG" && exec > >(tee -a "$GF_LOG/${GITHUB_RUN_NUMBER}-web-run07.log") 2>&1
+          cd "$WEB_SITE"
           nix shell nixpkgs#nodejs_24 nixpkgs#pnpm_11 -c pnpm run dedup
 
       - name: Validate import paths contain /v3
