@@ -153,6 +153,11 @@ func TestIntegrationSpecificFilterOnlyMatchesOwnGenerator(t *testing.T) {
 		{"testdata/handwritten/main.go", FilterGeneric, false},
 		{testdataGoEnumStatusEnumGo, FilterGoEnum, true},
 		{testdataGoEnumStatusEnumGo, FilterGeneric, true},
+		{"testdata/deepcopy/deepcopy.go", FilterDeepcopy, true},
+		{"testdata/deepcopy/deepcopy.go", FilterSQLC, false},
+		{"testdata/handwritten/deepcopy.go", FilterDeepcopy, false},
+		{"testdata/swagger/types_swagger_doc_generated.go", FilterSwaggerDoc, true},
+		{"testdata/swagger/types_swagger_doc_generated.go", FilterDeepcopy, false},
 	}
 
 	mapFS := fstest.MapFS{}
