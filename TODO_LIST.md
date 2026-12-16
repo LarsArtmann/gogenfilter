@@ -42,10 +42,8 @@
 
 ## CI / Process
 
-- [ ] **Add `scripts/verify-committed.sh`** — apply the working-tree patch to a throwaway git worktree, commit, run `go test ./...`, clean up: one command to verify the committed-docs gate instead of a manual worktree dance.
-      _Priority: MEDIUM | Effort: 30 min | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f3_
-- [ ] **Benchmark the deepcopy signature path** — add `BenchmarkDetectDeepcopySignature` and `BenchmarkDetectNonCandidate` and refresh `testdata/bench-baseline.txt`; the new body pass was reasoned about, not measured.
-      _Priority: MEDIUM | Effort: 30 min | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f5_
+- [ ] **Refresh `testdata/bench-baseline.txt` with the 4 new benchmarks** — `BenchmarkDetectDeepcopySignature` (55µs), `BenchmarkDetectNonCandidate`, `BenchmarkDetectZZGeneratedShortcut` and `BenchmarkDetectSwaggerDoc` landed 2026-12-16 but the host ran at load 130, so the capture was discarded (CI treats baseline-absent benches as new, never regressions). Capture again on a quiet machine/runner.
+      _Priority: LOW | Effort: 15 min | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f5_
 - [ ] **Triage the 14 `branching-flow` findings in the root module** — reported by the 2026-12-16 BuildFlow run; not investigated.
       _Priority: LOW | Effort: 1 hr | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f22_
 - [x] **Configure LHCI_GITHUB_APP_TOKEN** — KILLED 2026-10-25 (migration decision D3): the
@@ -157,8 +155,6 @@ step. Order matters: flip → push/verify → secrets → drill → cutover.
 
 ## Documentation
 
-- [ ] **Add `ExampleIsSwaggerDocGenerated` and `ExampleIsDeepcopyGenerated` doc examples** — `example_test.go` has no `ExampleIs*` today; both new public checks exist only in tests.
-      _Priority: LOW | Effort: 15 min | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f27_
 - [ ] **Tell the art-dupl consumer to enable `swagger-doc`** — `FilterAll`, `ScanProject` and the
       golangci-lint plugin detect kubernetes gen_swagger files by default, but art-dupl enumerates
       six generators explicitly (`cmd/run_analysis.go`), so its kubernetes scans keep the
