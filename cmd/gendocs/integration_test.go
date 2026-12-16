@@ -1,9 +1,11 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -22,7 +24,8 @@ const repoRoot = "../.."
 // 2. The output is idempotent — re-running produces no changes.
 //
 // This test is NOT parallel because `go generate` writes to tracked files.
-// If this test fails, run `go generate ./...` and commit the changes.
+// If it fails, the checked-out docs are stale: run `go generate ./...`
+// and commit the result.
 //
 //nolint:paralleltest // writes to tracked files; cannot run in parallel
 func TestGoGenerateEndToEnd(t *testing.T) {
@@ -37,6 +40,26 @@ func TestGoGenerateEndToEnd(t *testing.T) {
 	}
 
 	ctx := context.Background()
+
+	// Snapshot the managed files before generating: idempotency means the
+	// bytes on disk are already fresh, independent of git state (a dirty
+	// working tree must not fail this test).
+	outputFiles := []string{
+		"README.md",
+		"doc.go",
+		"website/src/data/generators.json",
+		"website/src/content/docs/generators.mdx",
+		"website/src/content/docs/api/detection.mdx",
+	}
+
+	before := make(map[string][]byte, len(outputFiles))
+	for _, name := range outputFiles {
+		b, err := os.ReadFile(filepath.Join(repoRoot, name))
+		if err != nil {
+			t.Fatalf("could not read managed file %s: %v", name, err)
+		}
+		before[name] = b
+	}
 
 	// Phase 1: Run go generate ./... and verify it succeeds.
 	cmd := exec.CommandContext(ctx, "go", "generate", "./...")
@@ -88,24 +111,21 @@ func TestGoGenerateEndToEnd(t *testing.T) {
 		}
 	}
 
-	// Phase 3: Verify idempotency — the committed output must already be fresh.
-	outputFiles := []string{
-		"README.md",
-		"doc.go",
-		"website/src/data/generators.json",
-		"website/src/content/docs/generators.mdx",
-		"website/src/content/docs/api/detection.mdx",
-	}
+	// Phase 3: Verify idempotency — regeneration must not change the bytes.
+	for _, name := range outputFiles {
+		after, err := os.ReadFile(filepath.Join(repoRoot, name))
+		if err != nil {
+			t.Errorf("could not re-read %s: %v", name, err)
 
-	args := append([]string{"diff", "--exit-code", "--"}, outputFiles...)
-	diff := exec.CommandContext(ctx, "git", args...)
-	diff.Dir = repoRoot
+			continue
+		}
 
-	if out, err := diff.CombinedOutput(); err != nil {
-		t.Errorf(
-			"go generate produced changes to managed files — committed docs are stale.\n"+
-				"Run `go generate ./...` and commit the result.\n%s",
-			out,
-		)
+		if !bytes.Equal(before[name], after) {
+			t.Errorf(
+				"%s changed during go generate — the checked-out docs are stale.\n"+
+					"Run `go generate ./...` and commit the result.",
+				name,
+			)
+		}
 	}
 }
