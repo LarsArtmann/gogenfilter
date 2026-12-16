@@ -162,6 +162,39 @@ func BenchmarkDetectReason(b *testing.B) {
 	})
 }
 
+// BenchmarkDetectDeepcopySignature measures the marker-less deepcopy path: a
+// `deepcopy.go` with no generation marker pays a full go/ast parse in the
+// body pass before it can be classified.
+func BenchmarkDetectDeepcopySignature(b *testing.B) {
+	for b.Loop() {
+		_ = DetectReason("deepcopy.go", deepcopySignatureContent, FilterAll)
+	}
+}
+
+// BenchmarkDetectNonCandidate measures the rejection cost of the same body
+// pass on a hand-written `deepcopy.go` whose funcs do not all match.
+func BenchmarkDetectNonCandidate(b *testing.B) {
+	for b.Loop() {
+		_ = DetectReason("deepcopy.go", deepcopyMixedFuncsContent, FilterAll)
+	}
+}
+
+// BenchmarkDetectZZGeneratedShortcut measures the phase-1 shortcut: a
+// `zz_generated.*.go` file is classified by filename alone, no body pass.
+func BenchmarkDetectZZGeneratedShortcut(b *testing.B) {
+	for b.Loop() {
+		_ = DetectReason("zz_generated.deepcopy.go", deepcopySignatureContent, FilterAll)
+	}
+}
+
+// BenchmarkDetectSwaggerDoc measures the gen_swagger body check: filename
+// gate plus one strings.Contains over the whole file.
+func BenchmarkDetectSwaggerDoc(b *testing.B) {
+	for b.Loop() {
+		_ = DetectReason("types_swagger_doc_generated.go", swaggerDocContent, FilterAll)
+	}
+}
+
 func BenchmarkDetectReasonReader(b *testing.B) {
 	tests := []struct {
 		name    string
