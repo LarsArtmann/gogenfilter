@@ -5,8 +5,8 @@
 package io_surface
 
 audit: {
-	commit: "0515399-dirty"
-	date:   "2026-12-07"
+	commit: "e9de56c-dirty"
+	date:   "2026-12-16"
 	claims: 9
 	method: "io-surface extract (AST, stdlib-only)"
 }
@@ -71,11 +71,11 @@ sites: {
 	}
 	"cmd/gendocs.writeFile": {
 		location: [
-			"cmd/gendocs/markdown.go:216",
-			"cmd/gendocs/markdown.go:225",
-			"cmd/gendocs/markdown.go:241",
-			"cmd/gendocs/markdown.go:246",
-			"cmd/gendocs/markdown.go:247",
+			"cmd/gendocs/markdown.go:223",
+			"cmd/gendocs/markdown.go:232",
+			"cmd/gendocs/markdown.go:248",
+			"cmd/gendocs/markdown.go:253",
+			"cmd/gendocs/markdown.go:254",
 		]
 		family: "file-write"
 		facts: {

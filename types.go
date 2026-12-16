@@ -41,6 +41,10 @@ const (
 	// FilterDeepcopy filters deepcopy-gen generated files (Kubernetes ecosystem).
 	FilterDeepcopy FilterOption = "deepcopy-gen"
 
+	// FilterSwaggerDoc filters Kubernetes gen_swagger generated
+	// types_swagger_doc_generated.go files.
+	FilterSwaggerDoc FilterOption = "swagger-doc"
+
 	// FilterWire filters google/wire generated dependency injection files.
 	FilterWire FilterOption = "wire"
 
@@ -113,6 +117,10 @@ const (
 
 	// ReasonDeepcopy is returned for files detected as deepcopy-gen-generated.
 	ReasonDeepcopy FilterReason = "deepcopy-gen"
+
+	// ReasonSwaggerDoc is returned for files detected as Kubernetes
+	// gen_swagger-generated documentation files.
+	ReasonSwaggerDoc FilterReason = "swagger-doc"
 
 	// ReasonWire is returned for files detected as wire-generated.
 	ReasonWire FilterReason = "wire"

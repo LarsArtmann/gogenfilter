@@ -48,12 +48,12 @@ func generateReadme(docs []gogenfilter.DetectorDoc) error {
 	generatorsTable := generateReadmeGeneratorsTable(docs)
 	filterOptionsTable := generateReadmeFilterOptionsTable(docs)
 
-	updated := replaceSection(
+	updated := replaceTableSection(
 		string(content),
 		generatorsStartMarker, generatorsEndMarker,
 		generatorsTable,
 	)
-	updated = replaceSection(
+	updated = replaceTableSection(
 		updated,
 		filterOptsStartMarker, filterOptsEndMarker,
 		filterOptionsTable,

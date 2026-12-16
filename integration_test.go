@@ -29,8 +29,12 @@ func integrationFixtures() []integrationFixture {
 		{"testdata/stringer/priority_string.go", ReasonStringer},
 		{"testdata/oapi/petstore.gen.go", ReasonOapi},
 		{"testdata/deepcopy/zz_generated.deepcopy.go", ReasonDeepcopy},
+		{"testdata/deepcopy/deepcopy.go", ReasonDeepcopy},
+		{"testdata/swagger/types_swagger_doc_generated.go", ReasonSwaggerDoc},
 		{"testdata/handwritten/main.go", ReasonNotFiltered},
 		{"testdata/handwritten/types.go", ReasonNotFiltered},
+		{"testdata/handwritten/deepcopy.go", ReasonNotFiltered},
+		{"testdata/deepcopy/types.go", ReasonNotFiltered},
 	}
 }
 

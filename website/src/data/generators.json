@@ -36,6 +36,12 @@
     "logo": "/logos/deepcopy-gen.svg"
   },
   {
+    "name": "swagger-doc",
+    "file": "_swagger_doc_generated.go",
+    "url": "https://github.com/kubernetes/code-generator",
+    "logo": "/logos/generic.svg"
+  },
+  {
     "name": "wire",
     "file": "wire_gen.go",
     "url": "https://github.com/google/wire",

@@ -289,7 +289,7 @@ func ExampleAllGeneratorOptions() {
 	opts := gogenfilter.AllGeneratorOptions()
 
 	fmt.Println(len(opts))
-	// Output: 18
+	// Output: 19
 }
 
 func ExampleFilterOption_Reason() {

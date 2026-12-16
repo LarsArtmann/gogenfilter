@@ -23,6 +23,7 @@ func filterOptionStringCases() []struct {
 		{FilterProtobuf, "protobuf"},
 		{FilterOapi, "oapi-codegen"},
 		{FilterDeepcopy, "deepcopy-gen"},
+		{FilterSwaggerDoc, "swagger-doc"},
 		{FilterWire, "wire"},
 		{FilterMoq, "moq"},
 		{FilterMockgen, "mockgen"},
@@ -46,6 +47,7 @@ func filterReasonStringCases() []struct {
 		{ReasonProtobuf, "protobuf"},
 		{ReasonOapi, "oapi-codegen"},
 		{ReasonDeepcopy, "deepcopy-gen"},
+		{ReasonSwaggerDoc, "swagger-doc"},
 		{ReasonWire, "wire"},
 		{ReasonMoq, "moq"},
 		{ReasonMockgen, "mockgen"},
@@ -74,6 +76,7 @@ func TestFilterOptionReason(t *testing.T) {
 		{FilterProtobuf, ReasonProtobuf},
 		{FilterOapi, ReasonOapi},
 		{FilterDeepcopy, ReasonDeepcopy},
+		{FilterSwaggerDoc, ReasonSwaggerDoc},
 		{FilterWire, ReasonWire},
 		{FilterMoq, ReasonMoq},
 		{FilterMockgen, ReasonMockgen},
@@ -99,7 +102,7 @@ func TestFilterOptionIsValid(t *testing.T) {
 
 	validOptions := []FilterOption{
 		FilterSQLC, FilterTempl, FilterGoEnum, FilterProtobuf,
-		FilterOapi, FilterDeepcopy, FilterWire, FilterMoq,
+		FilterOapi, FilterDeepcopy, FilterSwaggerDoc, FilterWire, FilterMoq,
 		FilterMockgen, FilterStringer, FilterGeneric, FilterAll,
 	}
 
@@ -128,7 +131,7 @@ func TestFilterReasonIsValid(t *testing.T) {
 
 	validReasons := []FilterReason{
 		ReasonSQLC, ReasonTempl, ReasonGoEnum, ReasonProtobuf,
-		ReasonOapi, ReasonDeepcopy, ReasonWire, ReasonMoq,
+		ReasonOapi, ReasonDeepcopy, ReasonSwaggerDoc, ReasonWire, ReasonMoq,
 		ReasonMockgen, ReasonStringer, ReasonGeneric,
 		ReasonOutsideScope, ReasonExcludePattern, ReasonNotFiltered,
 	}
@@ -168,7 +171,7 @@ func TestAllFilterOptions(t *testing.T) {
 
 	opts := AllFilterOptions()
 
-	assertEqual(t, "len(AllFilterOptions())", len(opts), 19)
+	assertEqual(t, "len(AllFilterOptions())", len(opts), 20)
 
 	assertAllValidity(t, "AllFilterOptions()", opts, true)
 }
@@ -178,7 +181,7 @@ func TestAllFilterReasons(t *testing.T) {
 
 	reasons := AllFilterReasons()
 
-	assertEqual(t, "len(AllFilterReasons())", len(reasons), 21)
+	assertEqual(t, "len(AllFilterReasons())", len(reasons), 22)
 
 	assertAllValidity(t, "AllFilterReasons()", reasons, true)
 }
@@ -188,7 +191,7 @@ func TestAllGeneratorOptions(t *testing.T) {
 
 	opts := AllGeneratorOptions()
 
-	assertEqual(t, "len(AllGeneratorOptions())", len(opts), 18)
+	assertEqual(t, "len(AllGeneratorOptions())", len(opts), 19)
 
 	for _, opt := range opts {
 		if opt == FilterAll {

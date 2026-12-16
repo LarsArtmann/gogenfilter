@@ -99,6 +99,16 @@ var _ = ginkgo.Describe("Integration with testdata files", func() {
 			"deepcopy/zz_generated.deepcopy.go",
 			gogenfilter.ReasonDeepcopy,
 		),
+		ginkgo.Entry(
+			"marker-less deepcopy-gen output",
+			"deepcopy/deepcopy.go",
+			gogenfilter.ReasonDeepcopy,
+		),
+		ginkgo.Entry(
+			"kubernetes gen_swagger output",
+			"swagger/types_swagger_doc_generated.go",
+			gogenfilter.ReasonSwaggerDoc,
+		),
 		ginkgo.Entry("wire", "wire/wire_gen.go", gogenfilter.ReasonWire),
 		ginkgo.Entry("moq", "moq/service_moq.go", gogenfilter.ReasonMoq),
 		ginkgo.Entry("mockgen", "mockgen/service_mock.go", gogenfilter.ReasonMockgen),
@@ -113,6 +123,12 @@ var _ = ginkgo.Describe("Integration with testdata files", func() {
 
 	ginkgo.It("does not filter handwritten types.go", func() {
 		filtered, err := filter.Filter("testdata/handwritten/types.go")
+		gomega.Expect(err).NotTo(gomega.HaveOccurred())
+		gomega.Expect(filtered).To(gomega.BeFalse())
+	})
+
+	ginkgo.It("does not filter a hand-written deepcopy.go", func() {
+		filtered, err := filter.Filter("testdata/handwritten/deepcopy.go")
 		gomega.Expect(err).NotTo(gomega.HaveOccurred())
 		gomega.Expect(filtered).To(gomega.BeFalse())
 	})

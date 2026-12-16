@@ -70,6 +70,7 @@ var websiteMetadata = map[string]websiteMeta{
 	"protobuf":      {logo: "/logos/protobuf.svg", displayFile: ".pb.go"},
 	"oapi-codegen":  {logo: "/logos/oapi-codegen.svg", displayFile: ".gen.go"},
 	"deepcopy-gen":  {logo: "/logos/deepcopy-gen.svg", displayFile: "zz_generated.*"},
+	"swagger-doc":   {logo: logoGeneric, displayFile: "_swagger_doc_generated.go"},
 	"wire":          {logo: "/logos/wire.svg", displayFile: "wire_gen.go"},
 	"moq":           {logo: "/logos/moq.png", displayFile: "_moq.go"},
 	"mockgen":       {logo: "/logos/mockgen.svg", displayFile: "_mock.go"},

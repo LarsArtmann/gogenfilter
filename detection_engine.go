@@ -66,7 +66,7 @@ func needsContentCheck(options map[FilterOption]struct{}) bool {
 	for i := range detectors {
 		d := &detectors[i]
 		if _, enabled := options[d.option]; enabled {
-			if d.checkContent != nil {
+			if d.checkContent != nil || d.checkBody != nil {
 				return true
 			}
 		}
@@ -118,9 +118,11 @@ func headerContent(content string) string {
 // getContentBasedReasonWithTrace checks content for generator-specific markers
 // and returns both a reason and a trace string.
 //
-// Only the header (content before the package clause) is searched, per the
-// Go generated-code spec. This prevents false positives from markers appearing
-// in imports, string literals, or code after the package clause.
+// Two passes: the header (content before the package clause) is searched for
+// marker comments per the Go generated-code spec, which prevents false positives
+// from markers appearing in imports, string literals, or code after the package
+// clause; then the whole file is searched for structural signatures that can
+// only exist below the package clause (a function set, an in-body banner).
 func getContentBasedReasonWithTrace(path string,
 	fileContent string,
 	opts map[FilterOption]struct{},
@@ -132,6 +134,17 @@ func getContentBasedReasonWithTrace(path string,
 		if _, enabled := opts[d.option]; enabled {
 			if d.checkContent != nil && d.checkContent(path, header) {
 				trace := fmt.Sprintf("detected as %s via content marker", d.option)
+
+				return d.reason, trace
+			}
+		}
+	}
+
+	for i := range detectors {
+		d := &detectors[i]
+		if _, enabled := opts[d.option]; enabled {
+			if d.checkBody != nil && d.checkBody(path, fileContent) {
+				trace := fmt.Sprintf("detected as %s via file signature", d.option)
 
 				return d.reason, trace
 			}

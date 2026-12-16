@@ -182,6 +182,13 @@ func replaceSection(content, startMarker, endMarker, replacement string) string 
 	return replaceBetweenMarkers(content, startMarker, endMarker, "\n"+replacement)
 }
 
+// replaceTableSection is replaceSection for a markdown table section: it leaves a
+// blank line on both sides of the table, which dprint's markdown formatter
+// requires (a table butted against a marker line is reformatted on every check).
+func replaceTableSection(content, startMarker, endMarker, replacement string) string {
+	return replaceBetweenMarkers(content, startMarker, endMarker, "\n\n"+replacement+"\n")
+}
+
 // replaceSectionInline replaces content between markers without adding
 // newlines. Used for inline markers that appear mid-line (e.g., the tool count
 // in generators.mdx).

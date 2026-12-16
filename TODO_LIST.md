@@ -1,6 +1,6 @@
 # TODO List
 
-**Updated:** 2026-12-07
+**Updated:** 2026-12-16
 **Current version:** v3.6.1
 **Strategic direction:** v4 — golangci-lint plugin (see [ROADMAP.md](ROADMAP.md))
 
@@ -147,6 +147,11 @@ step. Order matters: flip → push/verify → secrets → drill → cutover.
 
 ## Documentation
 
+- [ ] **Tell the art-dupl consumer to enable `swagger-doc`** — `FilterAll`, `ScanProject` and the
+      golangci-lint plugin detect kubernetes gen_swagger files by default, but art-dupl enumerates
+      six generators explicitly (`cmd/run_analysis.go`), so its kubernetes scans keep the
+      `types_swagger_doc_generated.go` duplication until it adds `swagger-doc` (gogenfilter#104).
+      _Priority: MEDIUM | Effort: 5 min | Cross-repo: art-dupl_
 - [x] **Unify theme systems** — Landing page now uses `data-theme` attribute on `<html>` (matching
       Starlight's convention) instead of the `.light` class. Both landing page and docs pages share
       the `localStorage["starlight-theme"]` key, so theme preference persists across navigation.
