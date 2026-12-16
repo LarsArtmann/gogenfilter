@@ -2,6 +2,7 @@ allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
   - html-validate@11.27.0
+  - astro@7.5.2
 # pnpm 11 reads settings from this file, not from package.json: the
 # "overrides" key in package.json is npm/yarn syntax and is ignored by pnpm,
 # so these pins live here where they actually apply. Each parent (astro, ajv,
