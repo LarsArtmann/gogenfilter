@@ -128,8 +128,8 @@ step. Order matters: flip → push/verify → secrets → drill → cutover.
 
 ## Dependencies / Security
 
-- [ ] **Investigate the 14 `govulncheck` findings (root + plugin) and bump vulnerable deps** — reported by the 2026-12-16 BuildFlow run; untouched so far.
-      _Priority: HIGH | Effort: 1 hr | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f19_
+- [ ] **Bump the Go toolchain to 1.27.5 (GO-2026-7038)** — `govulncheck` 2026-12-16: 1 stdlib vuln affects our code (encoding/json excessive memory via `json.Marshal` in `cmd/gendocs/generate.go`), fixed in go1.27.5; go1.27.5 released 2026-12-04 but nixpkgs `go_1_27` still ships 1.27.4 and a `toolchain go1.27.5` directive would break sandboxed nix builds (no network for toolchain download). Bump when nixpkgs ships it or via a deliberate nixpkgs input bump. The vuln affects only the repo-local gendocs tool, not the library surface consumers call. Module-level: 5 more vulns in required modules, none called.
+      _Priority: MEDIUM | Effort: 30 min | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f19_
 - [ ] **Triage the 19 `go-auto-upgrade` findings and apply the safe upgrades** — reported by the same 2026-12-16 BuildFlow run; not applied.
       _Priority: LOW | Effort: 1 hr | Source: docs/status/2026-12-16_09-00_issue-104-markerless-deepcopy-and-swagger-doc.md §f21_
 - [ ] **Resolve `art-dupl` upstream breakage** — `art-dupl@v0.3.0` doesn't compile (undefined
