@@ -49,11 +49,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796564761,
-        "narHash": "sha256-mgjrdz0V0mCgkyJp0DiOeKQlwHzYXHq3gZRbzR5bigQ=",
+        "lastModified": 1796766323,
+        "narHash": "sha256-HtJwIQh+fQZfYd/weTVyu7P4ASeKX2pln8gLfEgBosw=",
         "owner": "LarsArtmann",
         "repo": "md-go-validator",
-        "rev": "6618934dde251587b90777be25a6d4f7f03556ca",
+        "rev": "d7fd5571e047ae975219ce2d16d832e6359ae14d",
         "type": "github"
       },
       "original": {
