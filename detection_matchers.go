@@ -54,7 +54,7 @@ func checkDeepcopyBody(filePath, content string) bool {
 // as a documentation string, and a marker string in source must never be
 // mistaken for generated output.
 func checkSwaggerDocBody(filePath, content string) bool {
-	return matchesSwaggerDocFilename(filepath.Base(filePath)) &&
+	return strings.HasSuffix(filepath.Base(filePath), "_swagger_doc_generated.go") &&
 		strings.Contains(content, swaggerDocMarker)
 }
 
