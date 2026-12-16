@@ -44,16 +44,16 @@
     "go-finding-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1791155944,
-        "narHash": "sha256-OozbIQ2QkR8nkn27ctce1+0b+Da1Yle9yNSoFc4ze7k=",
+        "lastModified": 1795373463,
+        "narHash": "sha256-MBTRe9iaieoS/hlHiE5FeyZfrJ88ZUNPVZaJ8Nqvsak=",
         "owner": "LarsArtmann",
         "repo": "go-finding",
-        "rev": "a3d22d107ae77ab5a963cbcccd47a6e8a1cc0818",
+        "rev": "5f568e058a15221ac198d378a1d907231451edf0",
         "type": "github"
       },
       "original": {
         "owner": "LarsArtmann",
-        "ref": "v1.14.0",
+        "ref": "v1.16.0",
         "repo": "go-finding",
         "type": "github"
       }
@@ -93,11 +93,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1796564761,
-        "narHash": "sha256-mgjrdz0V0mCgkyJp0DiOeKQlwHzYXHq3gZRbzR5bigQ=",
+        "lastModified": 1796766323,
+        "narHash": "sha256-HtJwIQh+fQZfYd/weTVyu7P4ASeKX2pln8gLfEgBosw=",
         "owner": "LarsArtmann",
         "repo": "md-go-validator",
-        "rev": "6618934dde251587b90777be25a6d4f7f03556ca",
+        "rev": "d7fd5571e047ae975219ce2d16d832e6359ae14d",
         "type": "github"
       },
       "original": {
@@ -129,11 +129,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1797189117,
+        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
         "type": "github"
       },
       "original": {
