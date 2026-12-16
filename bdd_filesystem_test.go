@@ -156,6 +156,12 @@ var _ = ginkgo.Describe("Custom filesystem comprehensive", func() {
 			testhelpers.MainGo: {Data: []byte("package main\nfunc main() {}\n")},
 			"types.go":         {Data: []byte("package models\ntype User struct{}\n")},
 			"vendor/pkg/f.go":  {Data: []byte("package pkg\n")},
+			"deepcopy.go": {
+				Data: []byte("/*\nCopyright 2017 The Kubernetes Authors.\n*/\n\npackage v1\n"),
+			},
+			"types_swagger_doc_generated.go": {
+				Data: []byte("package v1\n\n// AUTO-GENERATED FUNCTIONS START HERE. DO NOT EDIT.\n"),
+			},
 		}
 		cfg, err := gogenfilter.WithFilterOptions(gogenfilter.FilterAll)
 		gomega.Expect(err).NotTo(gomega.HaveOccurred())
@@ -173,6 +179,18 @@ var _ = ginkgo.Describe("Custom filesystem comprehensive", func() {
 		filtered, err := filter.Filter("page_templ.go")
 		gomega.Expect(err).NotTo(gomega.HaveOccurred())
 		gomega.Expect(filtered).To(gomega.BeTrue())
+	})
+
+	ginkgo.It("detects a gen_swagger doc file in custom FS", func() {
+		filtered, err := filter.Filter("types_swagger_doc_generated.go")
+		gomega.Expect(err).NotTo(gomega.HaveOccurred())
+		gomega.Expect(filtered).To(gomega.BeTrue())
+	})
+
+	ginkgo.It("does not filter a deepcopy.go with zero functions", func() {
+		filtered, err := filter.Filter("deepcopy.go")
+		gomega.Expect(err).NotTo(gomega.HaveOccurred())
+		gomega.Expect(filtered).To(gomega.BeFalse())
 	})
 
 	ginkgo.It("does not filter handwritten files", func() {
