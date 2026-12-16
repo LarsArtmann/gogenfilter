@@ -428,3 +428,57 @@ func ExampleFilterReason_ExclusionPattern() {
 	// true
 	// _templ\.go$
 }
+
+func ExampleIsDeepcopyGenerated() {
+	deepcopy := `/*
+Copyright 2017 The Kubernetes Authors.
+*/
+
+package v1
+
+func (in *TableRow) DeepCopy() *TableRow {
+	if in == nil {
+		return nil
+	}
+
+	out := new(TableRow)
+	in.DeepCopyInto(out)
+
+	return out
+}
+`
+	// The marker-less kubernetes shape: recognized by the deepcopy filename
+	// plus an all-DeepCopy function body.
+	fmt.Println(gogenfilter.IsDeepcopyGenerated("deepcopy.go", deepcopy))
+	fmt.Println(gogenfilter.IsDeepcopyGenerated("zz_generated.deepcopy.go", deepcopy))
+	// The signature does not travel: a non-deepcopy filename and a
+	// deepcopy.go with a hand-written constructor both stay unfiltered.
+	fmt.Println(gogenfilter.IsDeepcopyGenerated("handlers.go", deepcopy))
+	fmt.Println(gogenfilter.IsDeepcopyGenerated("deepcopy.go", "package main\n\nfunc NewUser() *User { return &User{} }\n"))
+	// Output:
+	// true
+	// true
+	// false
+	// false
+}
+
+func ExampleIsSwaggerDocGenerated() {
+	doc := `package v1
+
+// AUTO-GENERATED FUNCTIONS START HERE. DO NOT EDIT.
+var map_AdmissionRequest = map[string]string{
+	"": "AdmissionRequest describes the admission.Attributes for the admission request.",
+}
+`
+	// gen_swagger output: the _swagger_doc_generated.go suffix plus the
+	// banner below the package clause.
+	fmt.Println(gogenfilter.IsSwaggerDocGenerated("types_swagger_doc_generated.go", doc))
+	// The banner behind another filename, or the suffix without the banner,
+	// is not gen_swagger output.
+	fmt.Println(gogenfilter.IsSwaggerDocGenerated("handwritten.go", doc))
+	fmt.Println(gogenfilter.IsSwaggerDocGenerated("types_swagger_doc_generated.go", "package v1\n"))
+	// Output:
+	// true
+	// false
+	// false
+}
