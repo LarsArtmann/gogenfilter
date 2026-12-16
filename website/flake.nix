@@ -89,6 +89,10 @@
               pkgs.nodejs
               pkgs.pnpm
               pkgs.firebase-tools
+              # BuildFlow's tsconfig-check runs `tsc --showConfig` through
+              # this shell; astro check (pnpm run typecheck) pins its own
+              # TypeScript 6 via package.json.
+              pkgs.typescript
               mdgo
             ];
           };
