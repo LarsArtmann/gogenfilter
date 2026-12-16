@@ -254,7 +254,7 @@ func TestSignatureTrace(t *testing.T) {
 			name:      "gen_swagger doc",
 			path:      "types_swagger_doc_generated.go",
 			content:   swaggerDocContent,
-			wantTrace: "detected as swagger-doc via file signature",
+			wantTrace: "detected as swagger-doc via filename pattern",
 		},
 	}
 
