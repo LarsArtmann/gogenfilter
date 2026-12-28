@@ -3,6 +3,15 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - html-validate@11.27.0
   - astro@7.5.2
+  - jscpd-darwin-arm64@5.5.0
+  - jscpd-darwin-x64@5.5.0
+  - jscpd-linux-arm64-gnu@5.5.0
+  - jscpd-linux-arm64-musl@5.5.0
+  - jscpd-linux-x64-gnu@5.5.0
+  - jscpd-linux-x64-musl@5.5.0
+  - jscpd-windows-arm64-msvc@5.5.0
+  - jscpd-windows-x64-msvc@5.5.0
+  - jscpd@5.5.0
 # pnpm 11 reads settings from this file, not from package.json: the
 # "overrides" key in package.json is npm/yarn syntax and is ignored by pnpm,
 # so these pins live here where they actually apply. Each parent (astro, ajv,
